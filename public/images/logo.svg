@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 44" fill="none">
+  <rect x="2" y="4" width="36" height="36" rx="10" fill="#111827"/>
+  <path d="M13 18C13 14.134 16.134 11 20 11C23.866 11 27 14.134 27 18" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="10" y="17" width="20" height="15" rx="3" fill="#FFFFFF"/>
+  <circle cx="16" cy="22" r="1.5" fill="#111827"/>
+  <circle cx="24" cy="22" r="1.5" fill="#111827"/>
+  <text x="48" y="29" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#111827">NovaMart</text>
+</svg>
