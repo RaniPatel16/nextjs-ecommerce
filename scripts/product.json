@@ -1,0 +1,134 @@
+[
+  {
+    "name": "Apex Phone 15 Pro",
+    "description": "Flagship 6.3-inch OLED smartphone with triple camera system, 5G connectivity, and all-day battery.",
+    "price": 799,
+    "stock": 18,
+    "category": "electronics",
+    "subCategory": "mobile",
+    "brand": "Apex",
+    "images": ["/images/products/mobile.svg"],
+    "variants": ["128GB Black", "256GB Silver", "512GB Titanium"]
+  },
+  {
+    "name": "Apex Lite 5G",
+    "description": "Slim everyday smartphone with crisp 120Hz display, fast charging, and 50MP main sensor.",
+    "price": 349,
+    "stock": 25,
+    "category": "electronics",
+    "subCategory": "mobile",
+    "brand": "Apex",
+    "images": ["/images/products/mobile.svg"],
+    "variants": ["128GB Blue", "128GB Graphite"]
+  },
+  {
+    "name": "Pulse ANC Wireless Headphones",
+    "description": "Over-ear active noise cancelling headphones with 40-hour battery life and rich studio sound.",
+    "price": 199,
+    "stock": 4,
+    "category": "electronics",
+    "subCategory": "audio",
+    "brand": "PulseSound",
+    "images": ["/images/products/audio.svg"],
+    "variants": ["Matte Black", "Midnight Blue"]
+  },
+  {
+    "name": "Pulse Studio Earbuds",
+    "description": "Compact true wireless earbuds with transparency mode and sweat resistance.",
+    "price": 99,
+    "stock": 30,
+    "category": "electronics",
+    "subCategory": "audio",
+    "brand": "PulseSound",
+    "images": ["/images/products/audio.svg"],
+    "variants": ["Pearl White", "Charcoal"]
+  },
+  {
+    "name": "AeroBook 14 Ultrabook",
+    "description": "Lightweight 14-inch aluminum laptop built for developers and creators with 16GB RAM and 512GB SSD.",
+    "price": 1099,
+    "stock": 3,
+    "category": "electronics",
+    "subCategory": "laptops",
+    "brand": "AeroTech",
+    "images": ["/images/products/laptop.svg"],
+    "variants": ["16GB / 512GB", "32GB / 1TB"]
+  },
+  {
+    "name": "AeroBook Air 13",
+    "description": "Silent fanless laptop with 15-hour battery life and crisp Retina-class display.",
+    "price": 849,
+    "stock": 14,
+    "category": "electronics",
+    "subCategory": "laptops",
+    "brand": "AeroTech",
+    "images": ["/images/products/laptop.svg"],
+    "variants": ["Space Gray", "Silver"]
+  },
+  {
+    "name": "Classic Cotton Oxford Shirt",
+    "description": "Breathable 100% combed cotton button-down shirt tailored for work and casual wear.",
+    "price": 45,
+    "stock": 40,
+    "category": "fashion",
+    "subCategory": "mens",
+    "brand": "UrbanWeave",
+    "images": ["/images/products/fashion.svg"],
+    "variants": ["M / White", "L / Sky Blue", "XL / Navy"]
+  },
+  {
+    "name": "Relaxed Chino Trousers",
+    "description": "Stretch cotton twill chinos with clean taper and reinforced stitching.",
+    "price": 59,
+    "stock": 22,
+    "category": "fashion",
+    "subCategory": "mens",
+    "brand": "UrbanWeave",
+    "images": ["/images/products/fashion.svg"],
+    "variants": ["32 / Khaki", "34 / Olive", "36 / Charcoal"]
+  },
+  {
+    "name": "Linen Blend Summer Tunic",
+    "description": "Lightweight airy linen-cotton tunic top crafted for warm weather comfort.",
+    "price": 52,
+    "stock": 19,
+    "category": "fashion",
+    "subCategory": "womens",
+    "brand": "LoomCraft",
+    "images": ["/images/products/fashion.svg"],
+    "variants": ["S / Sand", "M / Sage", "L / Terracotta"]
+  },
+  {
+    "name": "Knit Everyday Cardigan",
+    "description": "Soft mid-weight open cardigan ideal for layering across seasons.",
+    "price": 68,
+    "stock": 5,
+    "category": "fashion",
+    "subCategory": "womens",
+    "brand": "LoomCraft",
+    "images": ["/images/products/fashion.svg"],
+    "variants": ["S / Cream", "M / Heather Gray"]
+  },
+  {
+    "name": "Precision Espresso Kettle",
+    "description": "Stainless steel gooseneck kettle with fast boil and temperature hold.",
+    "price": 75,
+    "stock": 16,
+    "category": "home",
+    "subCategory": "kitchen",
+    "brand": "HearthCraft",
+    "images": ["/images/products/kitchen.svg"],
+    "variants": ["Matte Black 1L", "Brushed Steel 1L"]
+  },
+  {
+    "name": "Minimalist Table Lamp",
+    "description": "Warm ambient LED desk and bedside lamp with fabric shade and weighted base.",
+    "price": 64,
+    "stock": 12,
+    "category": "home",
+    "subCategory": "decor",
+    "brand": "NordicLight",
+    "images": ["/images/products/decor.svg"],
+    "variants": ["Warm Linen", "Charcoal Shade"]
+  }
+]
