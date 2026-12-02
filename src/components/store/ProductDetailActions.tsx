@@ -1,0 +1,103 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, ShoppingBag } from "lucide-react";
+import type { ProductDTO } from "@/types";
+import { WishlistButton } from "./WishlistButton";
+
+export function ProductDetailActions({ product }: { product: ProductDTO }) {
+  const router = useRouter();
+  const variants = product.variants.length > 0 ? product.variants : ["Standard"];
+  const [selectedVariant, setSelectedVariant] = useState(variants[0]);
+  const [quantity, setQuantity] = useState(1);
+  const [feedback, setFeedback] = useState("");
+
+  const outOfStock = product.stock <= 0;
+
+  function handleAddToCart() {
+    if (outOfStock) return;
+    setFeedback(`Added ${quantity} × ${product.name} (${selectedVariant})`);
+  }
+
+  return (
+    <div className="space-y-5">
+      <button
+        type="button"
+        onClick={() => router.back()}
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 hover:text-gray-900"
+      >
+        <ArrowLeft className="h-4 w-4" /> Back
+      </button>
+
+      <div>
+        <label className="block text-sm font-medium text-gray-700">
+          Select Variant
+        </label>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {variants.map((variant) => (
+            <button
+              key={variant}
+              type="button"
+              onClick={() => setSelectedVariant(variant)}
+              className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition ${
+                selectedVariant === variant
+                  ? "border-gray-900 bg-gray-900 text-white"
+                  : "border-gray-300 bg-white text-gray-700 hover:bg-gray-50"
+              }`}
+            >
+              {variant}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <label htmlFor="detail-qty" className="block text-sm font-medium text-gray-700">
+          Quantity
+        </label>
+        <div className="mt-2 inline-flex items-center rounded-lg border border-gray-300">
+          <button
+            type="button"
+            disabled={outOfStock || quantity <= 1}
+            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+            className="px-3 py-1.5 text-sm font-semibold disabled:opacity-40"
+          >
+            -
+          </button>
+          <span id="detail-qty" className="px-4 py-1.5 text-sm font-medium">
+            {quantity}
+          </span>
+          <button
+            type="button"
+            disabled={outOfStock || quantity >= product.stock}
+            onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
+            className="px-3 py-1.5 text-sm font-semibold disabled:opacity-40"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          disabled={outOfStock}
+          onClick={handleAddToCart}
+          className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-amber-500 px-5 py-3 text-sm font-semibold text-gray-950 hover:bg-amber-400 disabled:bg-gray-200 disabled:text-gray-500 transition"
+        >
+          <ShoppingBag className="h-4 w-4" />
+          {outOfStock ? "Out of Stock" : "Add to Cart"}
+        </button>
+
+        <WishlistButton productId={product._id} />
+      </div>
+
+      {feedback && (
+        <p role="status" className="text-sm font-medium text-emerald-700">
+          {feedback}
+        </p>
+      )}
+    </div>
+  );
+}
