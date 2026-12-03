@@ -2,12 +2,18 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { ArrowLeft, ShoppingBag } from "lucide-react";
 import type { ProductDTO } from "@/types";
+import { useCartStore } from "@/lib/stores/cart.store";
+import { pushCartToServerIfLoggedIn } from "@/components/cart/CartSyncManager";
 import { WishlistButton } from "./WishlistButton";
 
 export function ProductDetailActions({ product }: { product: ProductDTO }) {
   const router = useRouter();
+  const { status } = useSession();
+  const addItem = useCartStore((s) => s.addItem);
+
   const variants = product.variants.length > 0 ? product.variants : ["Standard"];
   const [selectedVariant, setSelectedVariant] = useState(variants[0]);
   const [quantity, setQuantity] = useState(1);
@@ -15,9 +21,21 @@ export function ProductDetailActions({ product }: { product: ProductDTO }) {
 
   const outOfStock = product.stock <= 0;
 
-  function handleAddToCart() {
+  async function handleAddToCart() {
     if (outOfStock) return;
-    setFeedback(`Added ${quantity} × ${product.name} (${selectedVariant})`);
+
+    addItem({
+      productId: product._id,
+      name: product.name,
+      price: product.price,
+      image: product.images[0] || "/images/products/mobile.svg",
+      variant: selectedVariant,
+      quantity,
+      stock: product.stock,
+    });
+
+    setFeedback(`Added ${quantity} × ${product.name} (${selectedVariant}) to cart.`);
+    await pushCartToServerIfLoggedIn(status === "authenticated");
   }
 
   return (

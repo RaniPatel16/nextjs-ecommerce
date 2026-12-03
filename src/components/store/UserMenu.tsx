@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
 import { ChevronDown, LogOut, Package, Heart, Shield, User } from "lucide-react";
+import { useCartStore } from "@/lib/stores/cart.store";
 import type { UserRole } from "@/types";
 
 interface UserMenuProps {
@@ -16,6 +17,7 @@ interface UserMenuProps {
 
 export function UserMenu({ user }: UserMenuProps) {
   const [open, setOpen] = useState(false);
+  const clearCart = useCartStore((s) => s.clearCart);
 
   if (!user) {
     return (
@@ -38,9 +40,9 @@ export function UserMenu({ user }: UserMenuProps) {
 
   function handleLogout() {
     setOpen(false);
-    // Clear local cart key on logout (DB cart remains intact for next login)
+    clearCart();
     if (typeof window !== "undefined") {
-      localStorage.removeItem("novamart-cart");
+      sessionStorage.removeItem("novamart-cart-synced");
     }
     signOut({ callbackUrl: "/" });
   }
