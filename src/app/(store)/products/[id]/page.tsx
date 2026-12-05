@@ -9,6 +9,7 @@ import {
 } from "@/lib/services/product.service";
 import { ProductDetailActions } from "@/components/store/ProductDetailActions";
 import { RelatedProducts } from "@/components/store/RelatedProducts";
+import { ReviewsSection } from "@/components/store/ReviewsSection";
 
 export const revalidate = 60;
 
@@ -92,6 +93,18 @@ export default async function ProductDetailPage({
           <ProductDetailActions product={product} />
         </div>
       </div>
+
+      <Suspense
+        fallback={
+          <div className="h-40 animate-pulse rounded-xl bg-gray-100" />
+        }
+      >
+        <ReviewsSection
+          productId={product._id}
+          averageRating={product.rating}
+          numReviews={product.numReviews}
+        />
+      </Suspense>
 
       <Suspense
         fallback={
