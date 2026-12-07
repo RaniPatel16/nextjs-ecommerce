@@ -1,4 +1,4 @@
-# NovaMart — Full-Stack Next.js E-Commerce Web App
+# VelvetCart — Full-Stack Next.js E-Commerce Web App
 
 A full-stack e-commerce storefront and admin management panel built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MongoDB + Mongoose**, **Auth.js (NextAuth)**, **Zustand**, **React Hook Form**, and **Zod**.
 
@@ -71,7 +71,13 @@ A full-stack e-commerce storefront and admin management panel built with **Next.
 
 ## Test Credentials (Seeded)
 - **Admin**: `admin@novamart.com` / `Admin@123`
+- **Manager**: `manager@novamart.com` / `Manager@123`
 - **Customer**: `user@novamart.com` / `User@123`
+
+## Role Permissions
+- **USER (Customer)**: Browse storefront, cart & wishlist sync, COD checkout, view/cancel/return own orders, verified-buyer reviews. Blocked from `/admin` and all `/api/admin/*` routes.
+- **MANAGER (Staff)**: Assigned only by an Admin via `/admin/users`. Can manage Products (`/admin/products`), Orders (`/admin/orders`), and Reviews (`/admin/reviews`), but cannot access financial revenue ledger or user role management.
+- **ADMIN**: Full access to Storefront + Admin Dashboard, Revenue Ledger, Orders, Products, Review Moderation, and User Role / Block Management (`/admin/users`).
 
 ---
 

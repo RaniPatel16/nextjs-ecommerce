@@ -18,7 +18,8 @@ export default async function OrderDetailPage({
   }
 
   const { id } = await params;
-  const order = await getOrderById(id, user.id, user.role);
+  // On storefront /orders/[id], only allow viewing the signed-in user's own order
+  const order = await getOrderById(id, user.id, "USER");
   if (!order) {
     notFound();
   }

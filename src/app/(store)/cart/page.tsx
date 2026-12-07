@@ -182,7 +182,7 @@ export default function CartPage() {
             <button
               type="button"
               onClick={handleCheckout}
-              className="w-full rounded-lg bg-amber-500 px-4 py-3 text-sm font-semibold text-gray-950 hover:bg-amber-400 transition"
+              className="w-full rounded-full bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 transition"
             >
               Proceed to Checkout
             </button>

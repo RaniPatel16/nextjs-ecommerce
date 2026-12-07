@@ -56,6 +56,18 @@ async function seed() {
     });
   }
 
+  const managerEmail = "manager@novamart.com";
+  const existingManager = await User.findOne({ email: managerEmail });
+  if (!existingManager) {
+    const hashedPassword = await bcrypt.hash("Manager@123", 10);
+    await User.create({
+      name: "Store Manager",
+      email: managerEmail,
+      password: hashedPassword,
+      role: "MANAGER",
+    });
+  }
+
   const userEmail = "user@novamart.com";
   const existingUser = await User.findOne({ email: userEmail });
   if (!existingUser) {
@@ -71,8 +83,9 @@ async function seed() {
   console.log(
     `Seed complete: ${createdCount} new products inserted (${rawProducts.length} total in product.json).`
   );
-  console.log("Test Admin -> admin@novamart.com / Admin@123");
-  console.log("Test User  -> user@novamart.com / User@123");
+  console.log("Test Admin   -> admin@novamart.com / Admin@123");
+  console.log("Test Manager -> manager@novamart.com / Manager@123");
+  console.log("Test User    -> user@novamart.com / User@123");
   process.exit(0);
 }
 

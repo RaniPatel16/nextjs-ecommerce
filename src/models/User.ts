@@ -7,6 +7,7 @@ export interface IUser extends Document {
   password?: string;
   image?: string;
   role: UserRole;
+  isBlocked: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -25,9 +26,10 @@ const userSchema = new Schema<IUser>(
     image: { type: String },
     role: {
       type: String,
-      enum: ["USER", "ADMIN"],
+      enum: ["USER", "MANAGER", "ADMIN"],
       default: "USER",
     },
+    isBlocked: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NovaMart — Full-Stack Next.js E-Commerce Store",
+  title: "VelvetCart — Curated Everyday Storefront",
   description:
-    "Browse quality products, manage your cart and wishlist, and track Cash-on-Delivery orders.",
+    "Curated electronics, apparel, and home goods with Cash on Delivery checkout and live order tracking.",
 };
 
 export default function RootLayout({
@@ -29,7 +29,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-gray-900">
+      <body className="min-h-full flex flex-col bg-[#faf8f5] text-stone-900">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

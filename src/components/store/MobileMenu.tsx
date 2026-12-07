@@ -7,17 +7,18 @@ import { Menu, X } from "lucide-react";
 
 const BASE_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/categories", label: "Categories" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/products", label: "Shop All" },
+  { href: "/categories", label: "Collections" },
+  { href: "/about", label: "Our Story" },
+  { href: "/contact", label: "Support" },
 ];
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const { data: session } = useSession();
   const isLoggedIn = Boolean(session?.user);
-  const isAdmin = session?.user?.role === "ADMIN";
+  const role = session?.user?.role;
+  const isStaff = role === "ADMIN" || role === "MANAGER";
 
   return (
     <div className="md:hidden">
@@ -26,20 +27,20 @@ export function MobileMenu() {
         onClick={() => setOpen((prev) => !prev)}
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
-        className="rounded-lg border border-gray-200 p-2 text-gray-700 hover:bg-gray-50"
+        className="rounded-full border border-stone-200 p-2 text-stone-700 hover:bg-stone-100"
       >
         {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-16 z-50 border-b border-gray-200 bg-white px-4 py-4 shadow-lg">
+        <div className="absolute left-0 right-0 top-24 z-50 border-b border-stone-200 bg-white px-4 py-4 shadow-lg">
           <nav className="flex flex-col gap-2">
             {BASE_LINKS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
               >
                 {item.label}
               </Link>
@@ -50,24 +51,24 @@ export function MobileMenu() {
                 <Link
                   href="/orders"
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
                 >
                   My Orders
                 </Link>
                 <Link
                   href="/wishlist"
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
                 >
                   Wishlist
                 </Link>
-                {isAdmin && (
+                {isStaff && (
                   <Link
                     href="/admin"
                     onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2 text-sm font-semibold text-amber-700 hover:bg-amber-50"
+                    className="rounded-lg px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
                   >
-                    Admin Panel
+                    {role === "ADMIN" ? "Admin Panel" : "Manager Console"}
                   </Link>
                 )}
               </>
@@ -76,14 +77,14 @@ export function MobileMenu() {
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-stone-100"
                 >
                   Login
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-100"
+                  className="rounded-lg px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50"
                 >
                   Register
                 </Link>

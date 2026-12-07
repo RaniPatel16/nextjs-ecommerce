@@ -199,7 +199,11 @@ export async function getOrderById(
       ? String(order.user._id)
       : String(order.user);
 
-  if (requesterRole !== "ADMIN" && ownerId !== requesterId) {
+  if (
+    requesterRole !== "ADMIN" &&
+    requesterRole !== "MANAGER" &&
+    ownerId !== requesterId
+  ) {
     return null;
   }
 
@@ -294,6 +298,7 @@ export async function transitionOrderStatus(params: {
 
   if (
     params.actorRole !== "ADMIN" &&
+    params.actorRole !== "MANAGER" &&
     String(existing.user) !== params.actorId
   ) {
     throw new OrderServiceError("You do not have permission for this order.", 403);

@@ -7,7 +7,7 @@ export async function GET(req: Request) {
     const user = await requireUser();
     const { searchParams } = new URL(req.url);
 
-    if (user.role === "ADMIN") {
+    if (user.role === "ADMIN" || user.role === "MANAGER") {
       const result = await getAdminOrders({
         status: searchParams.get("status") ?? "ALL",
         search: searchParams.get("search") ?? undefined,

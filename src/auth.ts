@@ -39,7 +39,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           email: parsed.data.email.toLowerCase(),
         }).select("+password");
 
-        if (!user || !user.password) return null;
+        if (!user || !user.password || user.isBlocked) return null;
 
         const isValid = await bcrypt.compare(parsed.data.password, user.password);
         if (!isValid) return null;
@@ -67,6 +67,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             role: "USER",
           });
         }
+        if (dbUser.isBlocked) return false;
         user.id = String(dbUser._id);
         user.role = dbUser.role as UserRole;
       }

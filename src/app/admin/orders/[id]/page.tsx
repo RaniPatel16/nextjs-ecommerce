@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireAdmin } from "@/lib/auth-helpers";
+import { requireStaff } from "@/lib/auth-helpers";
 import { getOrderById } from "@/lib/services/order.service";
 import { STATUS_BADGE_STYLES } from "@/lib/order-status";
 import { OrderActionButtons } from "@/components/orders/OrderActionButtons";
@@ -12,10 +12,10 @@ export default async function AdminOrderDetailPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  const admin = await requireAdmin();
+  const staff = await requireStaff();
   const { id } = await params;
 
-  const order = await getOrderById(id, admin.id, admin.role);
+  const order = await getOrderById(id, staff.id, staff.role);
   if (!order) {
     notFound();
   }
@@ -57,7 +57,7 @@ export default async function AdminOrderDetailPage({
         <OrderActionButtons
           orderId={order._id}
           currentStatus={order.status}
-          role="ADMIN"
+          role={staff.role}
           deliveredAt={order.deliveredAt}
         />
       </div>

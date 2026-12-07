@@ -5,17 +5,17 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/categories", label: "Categories" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/products", label: "Shop All" },
+  { href: "/categories", label: "Collections" },
+  { href: "/about", label: "Our Story" },
+  { href: "/contact", label: "Support" },
 ];
 
 export function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6">
+    <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1.5">
       {LINKS.map((link) => {
         const isActive =
           link.href === "/"
@@ -26,10 +26,10 @@ export function NavLinks() {
           <Link
             key={link.href}
             href={link.href}
-            className={`text-sm font-medium transition-colors ${
+            className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
               isActive
-                ? "text-amber-600 underline underline-offset-8 decoration-2"
-                : "text-gray-600 hover:text-gray-900"
+                ? "bg-teal-50 text-teal-800 font-semibold"
+                : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
             }`}
           >
             {link.label}

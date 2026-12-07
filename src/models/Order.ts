@@ -71,7 +71,7 @@ const statusHistorySchema = new Schema<IStatusHistoryItem>(
       required: true,
     },
     changedBy: { type: Schema.Types.ObjectId, ref: "User", required: true },
-    role: { type: String, enum: ["USER", "ADMIN"], required: true },
+    role: { type: String, enum: ["USER", "MANAGER", "ADMIN"], required: true },
     note: { type: String },
     changedAt: { type: Date, default: Date.now },
   },
