@@ -11,7 +11,7 @@ import { pushCartToServerIfLoggedIn } from "@/components/cart/CartSyncManager";
 
 export default function CartPage() {
   const router = useRouter();
-  const { status } = useSession();
+  const { data: session, status } = useSession();
   const mounted = useMounted();
 
   const items = useCartStore((s) => s.items);
@@ -22,6 +22,8 @@ export default function CartPage() {
   const clearCart = useCartStore((s) => s.clearCart);
 
   const isLoggedIn = status === "authenticated";
+  const role = session?.user?.role;
+  const isStaff = role === "ADMIN" || role === "MANAGER";
 
   if (!mounted || !hasHydrated) {
     return (
@@ -181,11 +183,19 @@ export default function CartPage() {
 
             <button
               type="button"
+              disabled={isStaff}
               onClick={handleCheckout}
-              className="w-full rounded-full bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 transition"
+              className="w-full rounded-full bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 disabled:bg-stone-300 disabled:text-stone-600 transition"
             >
-              Proceed to Checkout
+              {isStaff
+                ? `Staff (${role}) Cannot Place Orders`
+                : "Proceed to Checkout"}
             </button>
+            {isStaff && (
+              <p className="text-center text-xs font-medium text-indigo-700">
+                Log in with a Customer (USER) account to place orders.
+              </p>
+            )}
             <p className="text-center text-xs text-gray-500">
               Free shipping on orders $50 and above. Cash on Delivery only.
             </p>

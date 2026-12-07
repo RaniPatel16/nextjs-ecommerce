@@ -74,29 +74,7 @@ export function UserMenu() {
             <p className="text-xs text-stone-500 truncate">{user.email}</p>
           </div>
 
-          <Link
-            href="/orders"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
-          >
-            <Package className="h-4 w-4 text-teal-700" /> My Orders
-          </Link>
-          <Link
-            href="/wishlist"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
-          >
-            <Heart className="h-4 w-4 text-orange-600" /> Wishlist
-          </Link>
-          <Link
-            href="/account"
-            onClick={() => setOpen(false)}
-            className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
-          >
-            <User className="h-4 w-4 text-stone-500" /> Profile
-          </Link>
-
-          {isStaff && (
+          {isStaff ? (
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
@@ -105,7 +83,31 @@ export function UserMenu() {
               <Shield className="h-4 w-4" />{" "}
               {user.role === "ADMIN" ? "Admin Panel" : "Manager Console"}
             </Link>
+          ) : (
+            <>
+              <Link
+                href="/orders"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
+              >
+                <Package className="h-4 w-4 text-teal-700" /> My Orders
+              </Link>
+              <Link
+                href="/wishlist"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
+              >
+                <Heart className="h-4 w-4 text-orange-600" /> Wishlist
+              </Link>
+            </>
           )}
+          <Link
+            href="/account"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
+          >
+            <User className="h-4 w-4 text-stone-500" /> Profile
+          </Link>
 
           <button
             type="button"

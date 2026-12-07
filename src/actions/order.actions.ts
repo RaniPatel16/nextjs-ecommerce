@@ -31,6 +31,14 @@ export async function placeOrderAction(
 
   try {
     const user = await requireUser();
+    if (user.role !== "USER") {
+      return {
+        success: false,
+        message:
+          "Only customer (USER) accounts can place orders. Admin and Manager accounts cannot checkout.",
+      };
+    }
+
     const order = await placeOrderFromUserCart(user.id, parsed.data);
     createdOrderId = order._id;
 

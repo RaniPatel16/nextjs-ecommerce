@@ -22,23 +22,34 @@ export default async function AccountLayout({ children }: { children: ReactNode 
                 My Account
               </h2>
               <nav className="mt-3 flex flex-col gap-1">
-                <Link
-                  href="/orders"
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                >
-                  My Orders
-                </Link>
+                {user.role === "USER" ? (
+                  <>
+                    <Link
+                      href="/orders"
+                      className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                    >
+                      My Orders
+                    </Link>
+                    <Link
+                      href="/wishlist"
+                      className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
+                    >
+                      Wishlist
+                    </Link>
+                  </>
+                ) : (
+                  <Link
+                    href="/admin"
+                    className="rounded-lg px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
+                  >
+                    {user.role === "ADMIN" ? "Admin Panel" : "Manager Console"}
+                  </Link>
+                )}
                 <Link
                   href="/account"
                   className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
                 >
                   Profile
-                </Link>
-                <Link
-                  href="/wishlist"
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                >
-                  Wishlist
                 </Link>
               </nav>
             </div>

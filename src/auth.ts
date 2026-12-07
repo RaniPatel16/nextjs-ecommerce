@@ -77,6 +77,14 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (user) {
         token.id = user.id;
         token.role = (user.role as UserRole) || "USER";
+      } else if (token.id) {
+        await connectToDatabase();
+        const dbUser = await User.findById(token.id)
+          .select("role isBlocked")
+          .lean();
+        if (dbUser && !dbUser.isBlocked) {
+          token.role = (dbUser.role as UserRole) || "USER";
+        }
       }
       return token;
     },

@@ -39,7 +39,14 @@ export function CartSyncManager() {
   const setItems = useCartStore((s) => s.setItems);
 
   useEffect(() => {
-    if (status !== "authenticated" || !session?.user?.id || !hasHydrated) return;
+    if (
+      status !== "authenticated" ||
+      !session?.user?.id ||
+      session.user.role !== "USER" ||
+      !hasHydrated
+    ) {
+      return;
+    }
 
     const alreadySyncedUser = sessionStorage.getItem(SYNC_KEY);
     if (alreadySyncedUser === session.user.id) return;

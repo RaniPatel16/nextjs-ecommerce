@@ -45,7 +45,19 @@ export function LoginForm({
         return;
       }
 
-      router.push(callbackUrl);
+      let targetUrl = callbackUrl;
+      if (callbackUrl === "/") {
+        const sessionRes = await fetch("/api/auth/session");
+        if (sessionRes.ok) {
+          const sessionData = await sessionRes.json();
+          const role = sessionData?.user?.role;
+          if (role === "ADMIN" || role === "MANAGER") {
+            targetUrl = "/admin";
+          }
+        }
+      }
+
+      router.push(targetUrl);
       router.refresh();
     } catch {
       setErrorMsg("Something went wrong. Please try again.");
