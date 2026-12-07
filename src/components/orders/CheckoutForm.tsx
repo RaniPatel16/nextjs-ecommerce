@@ -25,17 +25,22 @@ export function CheckoutForm({
   const hasHydrated = useCartStore((s) => s.hasHydrated);
   const setItems = useCartStore((s) => s.setItems);
 
-  const [syncing, setSyncing] = useState(false);
+  const [syncDone, setSyncDone] = useState(false);
   const [serverError, setServerError] = useState("");
+
+  const syncing =
+    hasHydrated &&
+    initialItems.length === 0 &&
+    zustandItems.length > 0 &&
+    !syncDone;
 
   // If user just logged in via checkout redirect, ensure local cart is synced to DB
   useEffect(() => {
-    if (!hasHydrated || initialItems.length > 0 || zustandItems.length === 0) {
+    if (!syncing) {
       return;
     }
 
     let cancelled = false;
-    setSyncing(true);
     fetch("/api/cart", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -56,13 +61,13 @@ export function CheckoutForm({
         }
       })
       .finally(() => {
-        if (!cancelled) setSyncing(false);
+        if (!cancelled) setSyncDone(true);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [hasHydrated, initialItems.length, zustandItems, setItems, router]);
+  }, [syncing, zustandItems, setItems, router]);
 
   const {
     register,

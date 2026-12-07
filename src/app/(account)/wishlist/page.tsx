@@ -14,30 +14,28 @@ export default function WishlistPage() {
   const productIds = useWishlistStore((s) => s.productIds);
   const remove = useWishlistStore((s) => s.remove);
   const [products, setProducts] = useState<ProductDTO[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadedKey, setLoadedKey] = useState("");
+
+  const idsKey = productIds.join(",");
 
   useEffect(() => {
-    if (!mounted) return;
-    if (productIds.length === 0) {
-      setProducts([]);
-      setLoading(false);
-      return;
-    }
+    if (!mounted || productIds.length === 0) return;
 
     let cancelled = false;
-    setLoading(true);
-    getWishlistProductsAction(productIds)
-      .then((res) => {
-        if (!cancelled) setProducts(res);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
+    getWishlistProductsAction(productIds).then((res) => {
+      if (!cancelled) {
+        setProducts(res);
+        setLoadedKey(idsKey);
+      }
+    });
 
     return () => {
       cancelled = true;
     };
-  }, [mounted, productIds]);
+  }, [mounted, productIds, idsKey]);
+
+  const displayedProducts = productIds.length === 0 ? [] : products;
+  const loading = mounted && productIds.length > 0 && loadedKey !== idsKey;
 
   return (
     <div className="rounded-xl border border-gray-200 bg-white p-6 space-y-6">
@@ -45,7 +43,7 @@ export default function WishlistPage() {
 
       {!mounted || loading ? (
         <div className="h-40 animate-pulse rounded-lg bg-gray-100" />
-      ) : products.length === 0 ? (
+      ) : displayedProducts.length === 0 ? (
         <div className="rounded-xl border border-dashed border-gray-300 p-10 text-center">
           <p className="text-sm text-gray-600">No items saved in your wishlist yet.</p>
           <Link
@@ -57,7 +55,7 @@ export default function WishlistPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {products.map((p) => (
+          {displayedProducts.map((p) => (
             <div
               key={p._id}
               className="flex items-center justify-between gap-4 rounded-xl border border-gray-200 p-4"

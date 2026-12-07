@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
 
 /**
- * Returns true once the component has mounted on the client.
- * Helps prevent SSR/client hydration mismatches when reading localStorage.
+ * Returns true on the client after hydration and false during SSR.
+ * Prevents SSR/client hydration mismatches when reading localStorage.
  */
 export function useMounted(): boolean {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  return mounted;
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 }

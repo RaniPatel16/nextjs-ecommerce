@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 import { Menu, X } from "lucide-react";
 
 const BASE_LINKS = [
@@ -12,14 +13,11 @@ const BASE_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function MobileMenu({
-  isLoggedIn = false,
-  isAdmin = false,
-}: {
-  isLoggedIn?: boolean;
-  isAdmin?: boolean;
-}) {
+export function MobileMenu() {
   const [open, setOpen] = useState(false);
+  const { data: session } = useSession();
+  const isLoggedIn = Boolean(session?.user);
+  const isAdmin = session?.user?.role === "ADMIN";
 
   return (
     <div className="md:hidden">

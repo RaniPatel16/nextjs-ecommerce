@@ -56,11 +56,13 @@ export async function getUserCart(userId: string): Promise<CartItemDTO[]> {
   const cartDoc = await Cart.findOne({ user: userId }).lean();
   if (!cartDoc || !cartDoc.items?.length) return [];
 
-  const rawItems: CartItemInput[] = cartDoc.items.map((item) => ({
-    productId: String(item.product),
-    variant: item.variant || "Standard",
-    quantity: item.quantity,
-  }));
+  const rawItems: CartItemInput[] = cartDoc.items.map(
+    (item: { product: unknown; variant?: string; quantity: number }) => ({
+      productId: String(item.product),
+      variant: item.variant || "Standard",
+      quantity: item.quantity,
+    })
+  );
 
   return validateAndNormalizeItems(rawItems);
 }
@@ -76,11 +78,13 @@ export async function saveUserCart(
 
   if (mode === "merge") {
     const existingCart = await Cart.findOne({ user: userId }).lean();
-    const dbItems: CartItemInput[] = (existingCart?.items ?? []).map((item) => ({
-      productId: String(item.product),
-      variant: item.variant || "Standard",
-      quantity: item.quantity,
-    }));
+    const dbItems: CartItemInput[] = (existingCart?.items ?? []).map(
+      (item: { product: unknown; variant?: string; quantity: number }) => ({
+        productId: String(item.product),
+        variant: item.variant || "Standard",
+        quantity: item.quantity,
+      })
+    );
     combinedRaw = [...dbItems, ...items];
   }
 

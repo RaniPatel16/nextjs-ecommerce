@@ -2,22 +2,20 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { signOut } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import { ChevronDown, LogOut, Package, Heart, Shield, User } from "lucide-react";
 import { useCartStore } from "@/lib/stores/cart.store";
-import type { UserRole } from "@/types";
 
-interface UserMenuProps {
-  user: {
-    name: string;
-    email: string;
-    role: UserRole;
-  } | null;
-}
-
-export function UserMenu({ user }: UserMenuProps) {
+export function UserMenu() {
+  const { data: session, status } = useSession();
   const [open, setOpen] = useState(false);
   const clearCart = useCartStore((s) => s.clearCart);
+
+  if (status === "loading") {
+    return <div className="hidden sm:block h-8 w-24 animate-pulse rounded-lg bg-gray-100" />;
+  }
+
+  const user = session?.user;
 
   if (!user) {
     return (
@@ -56,14 +54,16 @@ export function UserMenu({ user }: UserMenuProps) {
         className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-50"
       >
         <User className="h-4 w-4 text-gray-500" />
-        <span className="max-w-28 truncate">{user.name}</span>
+        <span className="max-w-28 truncate">{user.name || "Account"}</span>
         <ChevronDown className="h-3.5 w-3.5 text-gray-500" />
       </button>
 
       {open && (
         <div className="absolute right-0 mt-2 w-52 rounded-xl border border-gray-200 bg-white py-1.5 shadow-lg z-50">
           <div className="border-b border-gray-100 px-3 py-2">
-            <p className="text-xs font-semibold text-gray-900 truncate">{user.name}</p>
+            <p className="text-xs font-semibold text-gray-900 truncate">
+              {user.name}
+            </p>
             <p className="text-xs text-gray-500 truncate">{user.email}</p>
           </div>
 
