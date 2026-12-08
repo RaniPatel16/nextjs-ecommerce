@@ -41,8 +41,15 @@ async function seed() {
         isActive: true,
       });
       createdCount += 1;
+    } else {
+      // Ensure product images point to updated real photos
+      existing.images = item.images;
+      await existing.save();
     }
   }
+
+  // Remove legacy non-assignment manager test account if present
+  await User.deleteOne({ email: "manager@novamart.com" });
 
   const adminEmail = "admin@novamart.com";
   const existingAdmin = await User.findOne({ email: adminEmail });
@@ -53,18 +60,6 @@ async function seed() {
       email: adminEmail,
       password: hashedPassword,
       role: "ADMIN",
-    });
-  }
-
-  const managerEmail = "manager@novamart.com";
-  const existingManager = await User.findOne({ email: managerEmail });
-  if (!existingManager) {
-    const hashedPassword = await bcrypt.hash("Manager@123", 10);
-    await User.create({
-      name: "Store Manager",
-      email: managerEmail,
-      password: hashedPassword,
-      role: "MANAGER",
     });
   }
 
@@ -83,9 +78,8 @@ async function seed() {
   console.log(
     `Seed complete: ${createdCount} new products inserted (${rawProducts.length} total in product.json).`
   );
-  console.log("Test Admin   -> admin@novamart.com / Admin@123");
-  console.log("Test Manager -> manager@novamart.com / Manager@123");
-  console.log("Test User    -> user@novamart.com / User@123");
+  console.log("Test Admin -> admin@novamart.com / Admin@123");
+  console.log("Test User  -> user@novamart.com / User@123");
   process.exit(0);
 }
 

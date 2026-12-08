@@ -11,7 +11,7 @@ import { pushCartToServerIfLoggedIn } from "@/components/cart/CartSyncManager";
 
 export default function CartPage() {
   const router = useRouter();
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const mounted = useMounted();
 
   const items = useCartStore((s) => s.items);
@@ -22,8 +22,6 @@ export default function CartPage() {
   const clearCart = useCartStore((s) => s.clearCart);
 
   const isLoggedIn = status === "authenticated";
-  const role = session?.user?.role;
-  const isStaff = role === "ADMIN" || role === "MANAGER";
 
   if (!mounted || !hasHydrated) {
     return (
@@ -68,9 +66,8 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      {/* 3-Step Checkout Progress Bar */}
       <div className="grid grid-cols-3 gap-2 rounded-2xl border border-stone-200 bg-white p-3 text-center text-xs font-semibold">
-        <div className="rounded-xl bg-teal-700 py-2 text-white">
+        <div className="rounded-xl bg-rose-900 py-2 text-white">
           1. Shopping Bag
         </div>
         <div className="rounded-xl bg-stone-100 py-2 text-stone-500">
@@ -87,7 +84,7 @@ export default function CartPage() {
           <button
             type="button"
             onClick={handleClear}
-            className="text-sm font-medium text-rose-600 hover:underline"
+            className="text-sm font-medium text-red-600 hover:underline"
           >
             Clear Bag
           </button>
@@ -99,7 +96,7 @@ export default function CartPage() {
           <p className="text-base text-stone-600">Your shopping bag is empty.</p>
           <Link
             href="/products"
-            className="mt-4 inline-block rounded-full bg-teal-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+            className="mt-4 inline-block rounded-full bg-rose-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-rose-950"
           >
             Browse Products
           </Link>
@@ -113,9 +110,9 @@ export default function CartPage() {
                 className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-4"
               >
                 <div className="flex items-center gap-4">
-                  <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-[#f4f1ea] p-2">
+                  <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-white border border-stone-100 p-2">
                     <Image
-                      src={item.image || "/images/products/mobile.svg"}
+                      src={item.image || "/images/products/apex-phone-15-pro.jpg"}
                       alt={item.name}
                       fill
                       sizes="96px"
@@ -125,7 +122,7 @@ export default function CartPage() {
                   <div>
                     <Link
                       href={`/products/${item.productId}`}
-                      className="font-bold text-stone-900 hover:text-teal-700"
+                      className="font-bold text-stone-900 hover:text-rose-900"
                     >
                       {item.name}
                     </Link>
@@ -167,7 +164,7 @@ export default function CartPage() {
                     type="button"
                     onClick={() => handleRemove(item.productId, item.variant)}
                     aria-label={`Remove ${item.name}`}
-                    className="rounded-lg p-2 text-stone-400 hover:bg-rose-50 hover:text-rose-600"
+                    className="rounded-lg p-2 text-stone-400 hover:bg-red-50 hover:text-red-600"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -176,11 +173,10 @@ export default function CartPage() {
             ))}
           </div>
 
-          {/* Receipt-Style Summary Card */}
           <div className="lg:col-span-4 rounded-2xl border border-stone-200 bg-white p-6 h-fit space-y-4 shadow-sm">
             <h2 className="text-lg font-bold text-stone-900">Bag Receipt</h2>
 
-            <div className="rounded-xl bg-[#faf8f5] p-3 space-y-1.5">
+            <div className="rounded-xl bg-[#fbf9f6] p-3 space-y-1.5">
               <div className="flex justify-between text-xs font-medium text-stone-700">
                 <span>
                   {subtotal >= 50
@@ -191,7 +187,7 @@ export default function CartPage() {
               </div>
               <div className="h-2 w-full rounded-full bg-stone-200 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-teal-700 transition-all"
+                  className="h-full rounded-full bg-rose-900 transition-all"
                   style={{ width: `${freeShippingProgress}%` }}
                 />
               </div>
@@ -218,19 +214,14 @@ export default function CartPage() {
 
             <button
               type="button"
-              disabled={isStaff}
               onClick={handleCheckout}
-              className="w-full rounded-full bg-teal-700 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-800 disabled:bg-stone-300 disabled:text-stone-600 transition"
+              className="w-full rounded-full bg-rose-900 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-950 transition"
             >
-              {isStaff
-                ? `Staff (${role}) Cannot Place Orders`
-                : "Proceed to Checkout"}
+              Proceed to Checkout
             </button>
-            {isStaff && (
-              <p className="text-center text-xs font-medium text-indigo-700">
-                Log in with a Customer (USER) account to place orders.
-              </p>
-            )}
+            <p className="text-center text-xs text-stone-500">
+              Free shipping on orders $50 and above. Cash on Delivery only.
+            </p>
           </div>
         </div>
       )}

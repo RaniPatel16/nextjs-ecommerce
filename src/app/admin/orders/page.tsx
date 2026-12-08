@@ -45,7 +45,7 @@ export default async function AdminOrdersPage({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="text-2xl font-bold text-slate-900">Manage Orders</h2>
+        <h2 className="text-2xl font-bold text-emerald-950">Manage Orders</h2>
 
         <form method="GET" action="/admin/orders" className="flex gap-2">
           <input type="hidden" name="status" value={activeStatus} />
@@ -58,7 +58,7 @@ export default async function AdminOrdersPage({
           />
           <button
             type="submit"
-            className="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-800"
+            className="rounded-lg bg-emerald-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-800"
           >
             Search
           </button>

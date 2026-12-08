@@ -13,19 +13,19 @@ export const ORDER_TRANSITIONS: Record<OrderStatus, TransitionRule[]> = {
   PENDING: [
     {
       to: "CONFIRMED",
-      roles: ["ADMIN", "MANAGER"],
+      roles: ["ADMIN"],
       label: "Confirm Order",
       requiresNote: false,
     },
     {
       to: "REJECTED",
-      roles: ["ADMIN", "MANAGER"],
+      roles: ["ADMIN"],
       label: "Reject Order",
       requiresNote: true,
     },
     {
       to: "CANCELLED",
-      roles: ["USER", "ADMIN", "MANAGER"],
+      roles: ["USER", "ADMIN"],
       label: "Cancel Order",
       requiresNote: true,
     },
@@ -33,19 +33,19 @@ export const ORDER_TRANSITIONS: Record<OrderStatus, TransitionRule[]> = {
   CONFIRMED: [
     {
       to: "SHIPPED",
-      roles: ["ADMIN", "MANAGER"],
+      roles: ["ADMIN"],
       label: "Mark Shipped",
       requiresNote: false,
     },
     {
       to: "REJECTED",
-      roles: ["ADMIN", "MANAGER"],
+      roles: ["ADMIN"],
       label: "Reject Order",
       requiresNote: true,
     },
     {
       to: "CANCELLED",
-      roles: ["USER", "ADMIN", "MANAGER"],
+      roles: ["USER", "ADMIN"],
       label: "Cancel Order",
       requiresNote: true,
     },
@@ -53,7 +53,7 @@ export const ORDER_TRANSITIONS: Record<OrderStatus, TransitionRule[]> = {
   SHIPPED: [
     {
       to: "DELIVERED",
-      roles: ["ADMIN", "MANAGER"],
+      roles: ["ADMIN"],
       label: "Mark Delivered",
       requiresNote: false,
     },
@@ -69,13 +69,13 @@ export const ORDER_TRANSITIONS: Record<OrderStatus, TransitionRule[]> = {
   RETURN_REQUESTED: [
     {
       to: "RETURNED",
-      roles: ["ADMIN", "MANAGER"],
+      roles: ["ADMIN"],
       label: "Approve Return",
       requiresNote: false,
     },
     {
       to: "RETURN_REJECTED",
-      roles: ["ADMIN", "MANAGER"],
+      roles: ["ADMIN"],
       label: "Reject Return",
       requiresNote: true,
     },
@@ -118,13 +118,13 @@ export function findTransitionRule(
 }
 
 export const STATUS_BADGE_STYLES: Record<OrderStatus, string> = {
-  PENDING: "bg-amber-100 text-amber-800",
-  CONFIRMED: "bg-sky-100 text-sky-800",
-  SHIPPED: "bg-indigo-100 text-indigo-800",
-  DELIVERED: "bg-teal-100 text-teal-800",
+  PENDING: "bg-amber-100 text-amber-900",
+  CONFIRMED: "bg-sky-100 text-sky-900",
+  SHIPPED: "bg-violet-100 text-violet-900",
+  DELIVERED: "bg-emerald-100 text-emerald-900",
   CANCELLED: "bg-stone-200 text-stone-800",
-  REJECTED: "bg-rose-100 text-rose-800",
-  RETURN_REQUESTED: "bg-orange-100 text-orange-800",
-  RETURNED: "bg-purple-100 text-purple-800",
-  RETURN_REJECTED: "bg-pink-100 text-pink-800",
+  REJECTED: "bg-red-100 text-red-800",
+  RETURN_REQUESTED: "bg-orange-100 text-orange-900",
+  RETURNED: "bg-purple-100 text-purple-900",
+  RETURN_REJECTED: "bg-rose-100 text-rose-900",
 };

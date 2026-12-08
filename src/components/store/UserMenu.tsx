@@ -30,7 +30,7 @@ export function UserMenu() {
         </Link>
         <Link
           href="/register"
-          className="rounded-full bg-teal-700 px-4 py-1.5 text-sm font-semibold text-white hover:bg-teal-800 transition"
+          className="rounded-full bg-rose-900 px-4 py-1.5 text-sm font-semibold text-white hover:bg-rose-950 transition"
         >
           Register
         </Link>
@@ -38,7 +38,7 @@ export function UserMenu() {
     );
   }
 
-  const isStaff = user.role === "ADMIN" || user.role === "MANAGER";
+  const isAdmin = user.role === "ADMIN";
 
   function handleLogout() {
     setOpen(false);
@@ -55,11 +55,11 @@ export function UserMenu() {
         type="button"
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
-        className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-800 hover:border-teal-600"
+        className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-800 hover:border-rose-800"
       >
-        <User className="h-4 w-4 text-teal-700" />
+        <User className="h-4 w-4 text-rose-900" />
         <span className="max-w-28 truncate">{user.name || "Account"}</span>
-        <span className="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-bold uppercase text-teal-800">
+        <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-bold uppercase text-rose-900">
           {user.role}
         </span>
         <ChevronDown className="h-3.5 w-3.5 text-stone-500" />
@@ -74,33 +74,20 @@ export function UserMenu() {
             <p className="text-xs text-stone-500 truncate">{user.email}</p>
           </div>
 
-          {isStaff ? (
-            <Link
-              href="/admin"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
-            >
-              <Shield className="h-4 w-4" />{" "}
-              {user.role === "ADMIN" ? "Admin Panel" : "Manager Console"}
-            </Link>
-          ) : (
-            <>
-              <Link
-                href="/orders"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
-              >
-                <Package className="h-4 w-4 text-teal-700" /> My Orders
-              </Link>
-              <Link
-                href="/wishlist"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
-              >
-                <Heart className="h-4 w-4 text-orange-600" /> Wishlist
-              </Link>
-            </>
-          )}
+          <Link
+            href="/orders"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
+          >
+            <Package className="h-4 w-4 text-rose-900" /> My Orders
+          </Link>
+          <Link
+            href="/wishlist"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50"
+          >
+            <Heart className="h-4 w-4 text-amber-600" /> Wishlist
+          </Link>
           <Link
             href="/account"
             onClick={() => setOpen(false)}
@@ -109,10 +96,20 @@ export function UserMenu() {
             <User className="h-4 w-4 text-stone-500" /> Profile
           </Link>
 
+          {isAdmin && (
+            <Link
+              href="/admin"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
+            >
+              <Shield className="h-4 w-4" /> Admin Panel
+            </Link>
+          )}
+
           <button
             type="button"
             onClick={handleLogout}
-            className="mt-1 flex w-full items-center gap-2 border-t border-stone-100 px-4 py-2 text-left text-sm text-rose-600 hover:bg-rose-50"
+            className="mt-1 flex w-full items-center gap-2 border-t border-stone-100 px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50"
           >
             <LogOut className="h-4 w-4" /> Logout
           </button>

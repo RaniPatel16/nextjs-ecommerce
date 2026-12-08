@@ -35,7 +35,7 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
     id: String(dbUser._id),
     name: dbUser.name || session.user.name || "User",
     email: dbUser.email || session.user.email || "",
-    role: (dbUser.role as UserRole) || "USER",
+    role: dbUser.role === "ADMIN" ? "ADMIN" : "USER",
   };
 }
 
@@ -43,14 +43,6 @@ export async function requireUser(): Promise<SessionUser> {
   const user = await getCurrentUser();
   if (!user) {
     throw new AuthError("Authentication required", 401);
-  }
-  return user;
-}
-
-export async function requireStaff(): Promise<SessionUser> {
-  const user = await requireUser();
-  if (user.role !== "ADMIN" && user.role !== "MANAGER") {
-    throw new AuthError("Staff or Admin access required", 403);
   }
   return user;
 }

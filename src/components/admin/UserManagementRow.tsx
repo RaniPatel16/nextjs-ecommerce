@@ -66,7 +66,6 @@ export function UserManagementRow({
           className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 disabled:opacity-50"
         >
           <option value="USER">USER</option>
-          <option value="MANAGER">MANAGER</option>
           <option value="ADMIN">ADMIN</option>
         </select>
       </td>

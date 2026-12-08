@@ -24,4 +24,18 @@ export const productSchema = z.object({
   isActive: z.boolean().optional().default(true),
 });
 
+export const productFormSchema = z.object({
+  name: productSchema.shape.name,
+  description: productSchema.shape.description,
+  price: productSchema.shape.price,
+  stock: productSchema.shape.stock,
+  category: z.string().trim().min(2, "Category is required"),
+  subCategory: z.string().trim().min(2, "Subcategory is required"),
+  brand: productSchema.shape.brand,
+  imagesText: z.string().trim().min(1, "At least one image URL is required"),
+  variantsText: z.string().trim().min(1, "At least one variant is required"),
+  isActive: z.boolean(),
+});
+
 export type ProductInput = z.infer<typeof productSchema>;
+export type ProductFormValues = z.infer<typeof productFormSchema>;

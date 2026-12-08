@@ -11,7 +11,7 @@ import { WishlistButton } from "./WishlistButton";
 
 export function ProductDetailActions({ product }: { product: ProductDTO }) {
   const router = useRouter();
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const addItem = useCartStore((s) => s.addItem);
 
   const variants = product.variants.length > 0 ? product.variants : ["Standard"];
@@ -19,18 +19,16 @@ export function ProductDetailActions({ product }: { product: ProductDTO }) {
   const [quantity, setQuantity] = useState(1);
   const [feedback, setFeedback] = useState("");
 
-  const role = session?.user?.role;
-  const isStaff = role === "ADMIN" || role === "MANAGER";
   const outOfStock = product.stock <= 0;
 
   async function handleAddToCart() {
-    if (outOfStock || isStaff) return;
+    if (outOfStock) return;
 
     addItem({
       productId: product._id,
       name: product.name,
       price: product.price,
-      image: product.images[0] || "/images/products/mobile.svg",
+      image: product.images[0] || "/images/products/apex-phone-15-pro.jpg",
       variant: selectedVariant,
       quantity,
       stock: product.stock,
@@ -62,7 +60,7 @@ export function ProductDetailActions({ product }: { product: ProductDTO }) {
               onClick={() => setSelectedVariant(variant)}
               className={`rounded-full border px-4 py-1.5 text-sm font-medium transition ${
                 selectedVariant === variant
-                  ? "border-teal-700 bg-teal-700 text-white"
+                  ? "border-rose-900 bg-rose-900 text-white"
                   : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50"
               }`}
             >
@@ -102,29 +100,19 @@ export function ProductDetailActions({ product }: { product: ProductDTO }) {
       <div className="flex items-center gap-3">
         <button
           type="button"
-          disabled={outOfStock || isStaff}
+          disabled={outOfStock}
           onClick={handleAddToCart}
-          className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800 disabled:bg-stone-200 disabled:text-stone-500 transition"
+          className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-rose-900 px-6 py-3 text-sm font-semibold text-white hover:bg-rose-950 disabled:bg-stone-200 disabled:text-stone-500 transition"
         >
           <ShoppingBag className="h-4 w-4" />
-          {isStaff
-            ? `Staff Account (${role}) Cannot Order`
-            : outOfStock
-            ? "Out of Stock"
-            : "Add to Bag"}
+          {outOfStock ? "Out of Stock" : "Add to Bag"}
         </button>
 
-        {!isStaff && <WishlistButton productId={product._id} />}
+        <WishlistButton productId={product._id} />
       </div>
 
-      {isStaff && (
-        <p className="text-xs font-medium text-indigo-700">
-          Signed in as {role}. Sign in with a Customer (USER) account to add items and place orders.
-        </p>
-      )}
-
       {feedback && (
-        <p role="status" className="text-sm font-medium text-teal-800">
+        <p role="status" className="text-sm font-medium text-rose-900">
           {feedback}
         </p>
       )}

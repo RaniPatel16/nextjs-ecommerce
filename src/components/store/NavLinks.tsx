@@ -32,7 +32,7 @@ export function NavLinks() {
             href={link.href}
             className={`border-b-2 py-2.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
               isActive
-                ? "border-teal-700 text-teal-800"
+                ? "border-rose-900 text-rose-950"
                 : "border-transparent text-stone-600 hover:border-stone-300 hover:text-stone-900"
             }`}
           >

@@ -125,11 +125,7 @@ export async function deleteReview(
     throw new ReviewServiceError("Review not found.", 404);
   }
 
-  if (
-    actorRole !== "ADMIN" &&
-    actorRole !== "MANAGER" &&
-    String(review.user) !== actorId
-  ) {
+  if (actorRole !== "ADMIN" && String(review.user) !== actorId) {
     throw new ReviewServiceError("You can only delete your own review.", 403);
   }
 

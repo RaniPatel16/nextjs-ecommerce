@@ -41,7 +41,7 @@ async function validateAndNormalizeItems(
       productId: String(product._id),
       name: product.name,
       price: product.price,
-      image: product.images?.[0] || "/images/products/mobile.svg",
+      image: product.images?.[0] || "/images/products/apex-phone-15-pro.jpg",
       variant,
       quantity: totalQty,
       stock: product.stock,

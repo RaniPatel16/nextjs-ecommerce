@@ -63,7 +63,7 @@ export default function WishlistPage() {
               <div className="flex items-center gap-3">
                 <div className="relative h-16 w-16 shrink-0 rounded-lg bg-gray-50">
                   <Image
-                    src={p.images[0] || "/images/products/mobile.svg"}
+                    src={p.images[0] || "/images/products/apex-phone-15-pro.jpg"}
                     alt={p.name}
                     fill
                     sizes="64px"

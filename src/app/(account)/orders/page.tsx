@@ -24,26 +24,6 @@ export default async function MyOrdersPage({
     redirect("/login?callbackUrl=/orders");
   }
 
-  if (user.role !== "USER") {
-    return (
-      <div className="rounded-2xl border border-indigo-200 bg-white p-8 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-indigo-950">
-          Operations Staff Account ({user.role})
-        </h1>
-        <p className="text-sm text-stone-600">
-          Staff accounts do not place personal orders. Manage all customer orders
-          in the Operations Console.
-        </p>
-        <Link
-          href="/admin/orders"
-          className="inline-block rounded-full bg-indigo-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-900"
-        >
-          Open Admin Orders
-        </Link>
-      </div>
-    );
-  }
-
   const params = await searchParams;
   const activeTab = params.status || "all";
   const orders = await getUserOrders(user.id, activeTab);

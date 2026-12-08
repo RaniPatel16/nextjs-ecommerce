@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AuthError, requireStaff } from "@/lib/auth-helpers";
+import { AuthError, requireAdmin } from "@/lib/auth-helpers";
 import {
   deleteOrArchiveProduct,
   getProductById,
@@ -31,7 +31,7 @@ export async function PUT(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    await requireStaff();
+    await requireAdmin();
     const { id } = await context.params;
 
     let body: unknown;
@@ -74,7 +74,7 @@ export async function PATCH(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    await requireStaff();
+    await requireAdmin();
     const { id } = await context.params;
 
     let body: unknown;
@@ -117,7 +117,7 @@ export async function DELETE(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
-    await requireStaff();
+    await requireAdmin();
     const { id } = await context.params;
 
     const result = await deleteOrArchiveProduct(id);

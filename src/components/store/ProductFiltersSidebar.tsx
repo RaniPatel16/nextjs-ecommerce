@@ -62,7 +62,7 @@ export function ProductFiltersSidebar({
         <button
           type="button"
           onClick={handleClear}
-          className="text-xs font-semibold text-orange-600 hover:underline"
+          className="text-xs font-semibold text-amber-700 hover:underline"
         >
           Reset All
         </button>
@@ -114,7 +114,7 @@ export function ProductFiltersSidebar({
 
         <button
           type="submit"
-          className="w-full rounded-full bg-teal-700 px-3 py-2 text-xs font-semibold text-white hover:bg-teal-800 transition"
+          className="w-full rounded-full bg-rose-900 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-950 transition"
         >
           Apply Search &amp; Price
         </button>
@@ -154,7 +154,7 @@ export function ProductFiltersSidebar({
                 }
                 className={`block w-full text-left text-sm capitalize px-2.5 py-1 rounded-lg ${
                   currentCategory === cat.name && !currentSubCategory
-                    ? "bg-teal-50 font-semibold text-teal-800"
+                    ? "bg-rose-50 font-semibold text-rose-900"
                     : "text-stone-700 hover:bg-stone-50"
                 }`}
               >
@@ -173,7 +173,7 @@ export function ProductFiltersSidebar({
                     }
                     className={`block w-full text-left text-xs capitalize px-2.5 py-1 rounded-lg ${
                       currentCategory === cat.name && currentSubCategory === sub
-                        ? "bg-teal-50 font-semibold text-teal-800"
+                        ? "bg-rose-50 font-semibold text-rose-900"
                         : "text-stone-500 hover:bg-stone-50"
                     }`}
                   >
@@ -201,7 +201,7 @@ export function ProductFiltersSidebar({
                 }
                 className={`block w-full text-left text-sm px-2.5 py-1 rounded-lg ${
                   currentBrand === brand
-                    ? "bg-teal-50 font-semibold text-teal-800"
+                    ? "bg-rose-50 font-semibold text-rose-900"
                     : "text-stone-600 hover:bg-stone-50"
                 }`}
               >

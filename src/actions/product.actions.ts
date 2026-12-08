@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { AuthError, requireStaff } from "@/lib/auth-helpers";
+import { AuthError, requireAdmin } from "@/lib/auth-helpers";
 import {
   createProduct,
   deleteOrArchiveProduct,
@@ -35,7 +35,7 @@ export async function createProductAction(
   }
 
   try {
-    await requireStaff();
+    await requireAdmin();
     const created = await createProduct(parsed.data);
     revalidateStorefrontProductPaths(created._id);
   } catch (err) {
@@ -62,7 +62,7 @@ export async function updateProductAction(
   }
 
   try {
-    await requireStaff();
+    await requireAdmin();
     const updated = await updateProduct(productId, parsed.data);
     if (!updated) {
       return { success: false, message: "Product not found." };
@@ -82,7 +82,7 @@ export async function deleteProductAction(
   productId: string
 ): Promise<ActionResult> {
   try {
-    await requireStaff();
+    await requireAdmin();
     const res = await deleteOrArchiveProduct(productId);
     if (!res.found) {
       return { success: false, message: "Product not found." };

@@ -16,12 +16,12 @@ export function CartBadge() {
     <Link
       href="/cart"
       aria-label="Shopping Cart"
-      className="relative inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3.5 py-1.5 text-sm font-medium text-stone-800 hover:border-teal-600 hover:bg-teal-50/50 transition"
+      className="relative inline-flex items-center gap-2 rounded-full border border-stone-200 bg-[#fbf9f6] px-3.5 py-1.5 text-sm font-medium text-stone-800 hover:border-rose-800 hover:bg-rose-50/40 transition"
     >
-      <ShoppingBag className="h-4 w-4 text-teal-700" />
+      <ShoppingBag className="h-4 w-4 text-rose-900" />
       <span className="hidden sm:inline">Bag</span>
       {mounted && hasHydrated && count > 0 && (
-        <span className="inline-flex items-center justify-center rounded-full bg-orange-600 px-1.5 py-0.5 text-xs font-bold text-white min-w-5">
+        <span className="inline-flex items-center justify-center rounded-full bg-amber-600 px-1.5 py-0.5 text-xs font-bold text-white min-w-5">
           {count}
         </span>
       )}

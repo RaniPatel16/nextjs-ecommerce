@@ -9,7 +9,7 @@ import type { ActionResult, UserRole } from "@/types";
 
 const updateUserSchema = z.object({
   userId: z.string().min(1),
-  role: z.enum(["USER", "MANAGER", "ADMIN"]),
+  role: z.enum(["USER", "ADMIN"]),
   isBlocked: z.boolean(),
 });
 

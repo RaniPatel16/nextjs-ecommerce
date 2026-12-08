@@ -1,4 +1,4 @@
-export type UserRole = "USER" | "MANAGER" | "ADMIN";
+export type UserRole = "USER" | "ADMIN";
 
 export type OrderStatus =
   | "PENDING"

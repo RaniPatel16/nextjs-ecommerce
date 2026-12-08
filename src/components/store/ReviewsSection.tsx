@@ -37,8 +37,8 @@ export async function ReviewsSection({
           </p>
         </div>
 
-        <div className="flex items-center gap-3 rounded-xl bg-[#faf8f5] px-4 py-2.5 border border-stone-200">
-          <Star className="h-5 w-5 fill-orange-500 text-orange-500" />
+        <div className="flex items-center gap-3 rounded-xl bg-[#fbf9f6] px-4 py-2.5 border border-stone-200">
+          <Star className="h-5 w-5 fill-amber-500 text-amber-500" />
           <span className="text-lg font-bold text-stone-900">
             {averageRating.toFixed(1)}
           </span>
@@ -85,8 +85,8 @@ export async function ReviewsSection({
                     {review.user.name}
                   </span>
                   {review.verifiedPurchase && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-xs font-medium text-teal-800">
-                      <BadgeCheck className="h-3.5 w-3.5" /> Verified
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-900">
+                      <BadgeCheck className="h-3.5 w-3.5" /> Verified Purchase
                     </span>
                   )}
                 </div>
@@ -101,7 +101,7 @@ export async function ReviewsSection({
                     key={idx}
                     className={`h-3.5 w-3.5 ${
                       idx < review.rating
-                        ? "fill-orange-500 text-orange-500"
+                        ? "fill-amber-500 text-amber-500"
                         : "text-stone-300"
                     }`}
                   />

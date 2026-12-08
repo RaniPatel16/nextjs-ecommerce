@@ -31,7 +31,7 @@ function serializeOrder(doc: Record<string, unknown>): OrderDTO {
     ? doc.items.map((item: Record<string, unknown>) => ({
         product: String(item.product),
         name: String(item.name ?? ""),
-        image: String(item.image ?? "/images/products/mobile.svg"),
+        image: String(item.image ?? "/images/products/apex-phone-15-pro.jpg"),
         price: Number(item.price ?? 0),
         variant: String(item.variant ?? "Standard"),
         quantity: Number(item.quantity ?? 1),
@@ -133,7 +133,7 @@ export async function placeOrderFromUserCart(
       orderItems.push({
         product: product._id,
         name: product.name,
-        image: product.images?.[0] || "/images/products/mobile.svg",
+        image: product.images?.[0] || "/images/products/apex-phone-15-pro.jpg",
         price: product.price,
         variant: cartItem.variant || "Standard",
         quantity: cartItem.quantity,
@@ -199,11 +199,7 @@ export async function getOrderById(
       ? String(order.user._id)
       : String(order.user);
 
-  if (
-    requesterRole !== "ADMIN" &&
-    requesterRole !== "MANAGER" &&
-    ownerId !== requesterId
-  ) {
+  if (requesterRole !== "ADMIN" && ownerId !== requesterId) {
     return null;
   }
 
@@ -298,7 +294,6 @@ export async function transitionOrderStatus(params: {
 
   if (
     params.actorRole !== "ADMIN" &&
-    params.actorRole !== "MANAGER" &&
     String(existing.user) !== params.actorId
   ) {
     throw new OrderServiceError("You do not have permission for this order.", 403);

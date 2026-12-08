@@ -3,32 +3,13 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import Link from "next/link";
 import type { ActionResult, ProductDTO } from "@/types";
-import type { ProductInput } from "@/lib/validations/product.schema";
-
-const productFormSchema = z.object({
-  name: z.string().trim().min(2, "Product name must be at least 2 characters").max(120),
-  description: z
-    .string()
-    .trim()
-    .min(10, "Description must be at least 10 characters")
-    .max(2000),
-  price: z.coerce.number().positive("Price must be greater than 0"),
-  stock: z.coerce
-    .number()
-    .int("Stock must be a whole number")
-    .min(0, "Stock cannot be negative"),
-  category: z.string().trim().min(2, "Category is required"),
-  subCategory: z.string().trim().min(2, "Subcategory is required"),
-  brand: z.string().trim().min(2, "Brand is required"),
-  imagesText: z.string().trim().min(1, "At least one image URL is required"),
-  variantsText: z.string().trim().min(1, "At least one variant is required"),
-  isActive: z.boolean(),
-});
-
-type ProductFormValues = z.infer<typeof productFormSchema>;
+import {
+  productFormSchema,
+  type ProductFormValues,
+  type ProductInput,
+} from "@/lib/validations/product.schema";
 
 export function ProductForm({
   initialProduct,
@@ -56,7 +37,7 @@ export function ProductForm({
       subCategory: initialProduct?.subCategory ?? "",
       brand: initialProduct?.brand ?? "",
       imagesText:
-        initialProduct?.images?.join(", ") || "/images/products/mobile.svg",
+        initialProduct?.images?.join(", ") || "/images/products/apex-phone-15-pro.jpg",
       variantsText: initialProduct?.variants?.join(", ") || "Standard",
       isActive: initialProduct?.isActive ?? true,
     },

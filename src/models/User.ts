@@ -26,7 +26,7 @@ const userSchema = new Schema<IUser>(
     image: { type: String },
     role: {
       type: String,
-      enum: ["USER", "MANAGER", "ADMIN"],
+      enum: ["USER", "ADMIN"],
       default: "USER",
     },
     isBlocked: { type: Boolean, default: false },

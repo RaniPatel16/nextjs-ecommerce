@@ -7,7 +7,7 @@
     "category": "electronics",
     "subCategory": "mobile",
     "brand": "Apex",
-    "images": ["/images/products/mobile.svg"],
+    "images": ["/images/products/apex-phone-15-pro.jpg"],
     "variants": ["128GB Black", "256GB Silver", "512GB Titanium"]
   },
   {
@@ -18,7 +18,7 @@
     "category": "electronics",
     "subCategory": "mobile",
     "brand": "Apex",
-    "images": ["/images/products/mobile.svg"],
+    "images": ["/images/products/apex-lite-5g.jpg"],
     "variants": ["128GB Blue", "128GB Graphite"]
   },
   {
@@ -29,7 +29,7 @@
     "category": "electronics",
     "subCategory": "audio",
     "brand": "PulseSound",
-    "images": ["/images/products/audio.svg"],
+    "images": ["/images/products/pulse-anc-headphones.jpg"],
     "variants": ["Matte Black", "Midnight Blue"]
   },
   {
@@ -40,7 +40,7 @@
     "category": "electronics",
     "subCategory": "audio",
     "brand": "PulseSound",
-    "images": ["/images/products/audio.svg"],
+    "images": ["/images/products/pulse-studio-earbuds.jpg"],
     "variants": ["Pearl White", "Charcoal"]
   },
   {
@@ -51,7 +51,7 @@
     "category": "electronics",
     "subCategory": "laptops",
     "brand": "AeroTech",
-    "images": ["/images/products/laptop.svg"],
+    "images": ["/images/products/aerobook-14.jpg"],
     "variants": ["16GB / 512GB", "32GB / 1TB"]
   },
   {
@@ -62,7 +62,7 @@
     "category": "electronics",
     "subCategory": "laptops",
     "brand": "AeroTech",
-    "images": ["/images/products/laptop.svg"],
+    "images": ["/images/products/aerobook-air-13.jpg"],
     "variants": ["Space Gray", "Silver"]
   },
   {
@@ -73,7 +73,7 @@
     "category": "fashion",
     "subCategory": "mens",
     "brand": "UrbanWeave",
-    "images": ["/images/products/fashion.svg"],
+    "images": ["/images/products/cotton-oxford-shirt.jpg"],
     "variants": ["M / White", "L / Sky Blue", "XL / Navy"]
   },
   {
@@ -84,7 +84,7 @@
     "category": "fashion",
     "subCategory": "mens",
     "brand": "UrbanWeave",
-    "images": ["/images/products/fashion.svg"],
+    "images": ["/images/products/chino-trousers.jpg"],
     "variants": ["32 / Khaki", "34 / Olive", "36 / Charcoal"]
   },
   {
@@ -95,7 +95,7 @@
     "category": "fashion",
     "subCategory": "womens",
     "brand": "LoomCraft",
-    "images": ["/images/products/fashion.svg"],
+    "images": ["/images/products/linen-tunic.jpg"],
     "variants": ["S / Sand", "M / Sage", "L / Terracotta"]
   },
   {
@@ -106,8 +106,8 @@
     "category": "fashion",
     "subCategory": "womens",
     "brand": "LoomCraft",
-    "images": ["/images/products/fashion.svg"],
-    "variants": ["S / Cream", "M / Heather Gray"]
+    "images": ["/images/products/knit-cardigan.jpg"],
+    "variants": ["S / Cream", "M / Crimson"]
   },
   {
     "name": "Precision Espresso Kettle",
@@ -117,7 +117,7 @@
     "category": "home",
     "subCategory": "kitchen",
     "brand": "HearthCraft",
-    "images": ["/images/products/kitchen.svg"],
+    "images": ["/images/products/espresso-kettle.jpg"],
     "variants": ["Matte Black 1L", "Brushed Steel 1L"]
   },
   {
@@ -128,7 +128,7 @@
     "category": "home",
     "subCategory": "decor",
     "brand": "NordicLight",
-    "images": ["/images/products/decor.svg"],
+    "images": ["/images/products/table-lamp.jpg"],
     "variants": ["Warm Linen", "Charcoal Shade"]
   }
 ]

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AuthError, requireStaff } from "@/lib/auth-helpers";
+import { AuthError, requireAdmin } from "@/lib/auth-helpers";
 import { createProduct, getProducts } from "@/lib/services/product.service";
 import { productSchema } from "@/lib/validations/product.schema";
 
@@ -33,7 +33,7 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    await requireStaff();
+    await requireAdmin();
 
     let body: unknown;
     try {

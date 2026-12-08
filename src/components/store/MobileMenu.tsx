@@ -7,7 +7,7 @@ import { Menu, X } from "lucide-react";
 
 const BASE_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Shop All" },
+  { href: "/products", label: "All Products" },
   { href: "/categories", label: "Collections" },
   { href: "/about", label: "Our Story" },
   { href: "/contact", label: "Support" },
@@ -17,8 +17,7 @@ export function MobileMenu() {
   const [open, setOpen] = useState(false);
   const { data: session } = useSession();
   const isLoggedIn = Boolean(session?.user);
-  const role = session?.user?.role;
-  const isStaff = role === "ADMIN" || role === "MANAGER";
+  const isAdmin = session?.user?.role === "ADMIN";
 
   return (
     <div className="md:hidden">
@@ -62,13 +61,13 @@ export function MobileMenu() {
                 >
                   Wishlist
                 </Link>
-                {isStaff && (
+                {isAdmin && (
                   <Link
                     href="/admin"
                     onClick={() => setOpen(false)}
-                    className="rounded-lg px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-50"
+                    className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
                   >
-                    {role === "ADMIN" ? "Admin Panel" : "Manager Console"}
+                    Admin Panel
                   </Link>
                 )}
               </>
@@ -84,7 +83,7 @@ export function MobileMenu() {
                 <Link
                   href="/register"
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50"
+                  className="rounded-lg px-3 py-2 text-sm font-semibold text-rose-900 hover:bg-rose-50"
                 >
                   Register
                 </Link>

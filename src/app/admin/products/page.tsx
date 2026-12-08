@@ -99,7 +99,7 @@ export default async function AdminProductsPage({
                     <div className="flex items-center gap-3">
                       <div className="relative h-10 w-10 shrink-0 rounded bg-slate-100">
                         <Image
-                          src={p.images[0] || "/images/products/mobile.svg"}
+                          src={p.images[0] || "/images/products/apex-phone-15-pro.jpg"}
                           alt={p.name}
                           fill
                           sizes="40px"

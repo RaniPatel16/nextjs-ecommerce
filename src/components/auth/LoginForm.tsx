@@ -51,7 +51,7 @@ export function LoginForm({
         if (sessionRes.ok) {
           const sessionData = await sessionRes.json();
           const role = sessionData?.user?.role;
-          if (role === "ADMIN" || role === "MANAGER") {
+          if (role === "ADMIN") {
             targetUrl = "/admin";
           }
         }
