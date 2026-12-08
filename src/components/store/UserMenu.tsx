@@ -7,13 +7,9 @@ import { LogOut, Package, Heart, Shield, User } from "lucide-react";
 import { useCartStore } from "@/lib/stores/cart.store";
 
 export function UserMenu() {
-  const { data: session, status } = useSession();
+  const { data: session } = useSession();
   const [open, setOpen] = useState(false);
   const clearCart = useCartStore((s) => s.clearCart);
-
-  if (status === "loading") {
-    return <div className="h-8 w-12 animate-pulse rounded-sm bg-[#F5F5F6]" />;
-  }
 
   const user = session?.user;
 

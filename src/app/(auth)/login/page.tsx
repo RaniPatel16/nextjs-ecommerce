@@ -2,13 +2,22 @@ import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { LoginForm } from "@/components/auth/LoginForm";
 
+export const dynamic = "force-dynamic";
+
 export default async function LoginPage({
   searchParams,
 }: {
   searchParams: Promise<{ callbackUrl?: string }>;
 }) {
-  const session = await auth();
-  if (session?.user) {
+  let isLoggedIn = false;
+  try {
+    const session = await auth();
+    isLoggedIn = Boolean(session?.user);
+  } catch {
+    isLoggedIn = false;
+  }
+
+  if (isLoggedIn) {
     redirect("/");
   }
 
