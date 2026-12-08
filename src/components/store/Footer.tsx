@@ -2,74 +2,53 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="border-t border-stone-200 bg-stone-900 text-stone-300">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
-          <div>
-            <h3 className="text-base font-bold tracking-tight text-white">
-              VelvetCart
-            </h3>
-            <p className="mt-2 text-sm text-stone-400">
-              Curated electronics, apparel, and home goods backed by Cash on
-              Delivery checkout and transparent order tracking.
+    <footer className="mt-16 border-t border-stone-200 bg-white text-stone-600">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-8 rounded-3xl bg-teal-900 p-8 text-white md:flex-row md:items-center">
+          <div className="max-w-md">
+            <h2 className="text-xl font-bold tracking-tight">
+              VelvetCart Curated Shopping
+            </h2>
+            <p className="mt-1.5 text-sm text-teal-100">
+              Every order ships with Cash on Delivery protection and 7-day
+              hassle-free returns.
             </p>
           </div>
-
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-teal-400">
-              Explore
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link href="/products" className="hover:text-white">
-                  All Products
-                </Link>
-              </li>
-              <li>
-                <Link href="/categories" className="hover:text-white">
-                  Collections
-                </Link>
-              </li>
-              <li>
-                <Link href="/cart" className="hover:text-white">
-                  Shopping Bag
-                </Link>
-              </li>
-              <li>
-                <Link href="/wishlist" className="hover:text-white">
-                  Saved Wishlist
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-teal-400">
-              Company
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link href="/about" className="hover:text-white">
-                  Our Story
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-white">
-                  Customer Support
-                </Link>
-              </li>
-              <li>
-                <Link href="/terms" className="hover:text-white">
-                  Terms &amp; Conditions
-                </Link>
-              </li>
-            </ul>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/products"
+              className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-teal-900 hover:bg-teal-50 transition"
+            >
+              Shop Catalog
+            </Link>
+            <Link
+              href="/orders"
+              className="rounded-xl border border-teal-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-teal-800 transition"
+            >
+              Track Orders
+            </Link>
           </div>
         </div>
 
-        <div className="mt-10 border-t border-stone-800 pt-6 text-center text-xs text-stone-500">
-          &copy; {new Date().getFullYear()} VelvetCart. Powered by Next.js App Router,
-          MongoDB, Auth.js &amp; Zustand.
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-stone-200 pt-6 text-xs text-stone-500 sm:flex-row">
+          <p>&copy; {new Date().getFullYear()} VelvetCart. Built with Next.js App Router.</p>
+          <div className="flex flex-wrap gap-5 font-medium text-stone-700">
+            <Link href="/products" className="hover:text-teal-700">
+              Catalog
+            </Link>
+            <Link href="/categories" className="hover:text-teal-700">
+              Collections
+            </Link>
+            <Link href="/about" className="hover:text-teal-700">
+              About
+            </Link>
+            <Link href="/contact" className="hover:text-teal-700">
+              Support
+            </Link>
+            <Link href="/terms" className="hover:text-teal-700">
+              Terms
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

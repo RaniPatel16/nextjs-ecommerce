@@ -26,17 +26,25 @@ export async function ReviewsSection({
     : null;
 
   return (
-    <section className="mt-12 border-t border-gray-200 pt-10 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <section className="mt-12 border-t border-stone-200 pt-10 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-5">
         <div>
-          <h2 className="text-xl font-bold text-gray-900">Customer Reviews</h2>
-          <div className="mt-1 flex items-center gap-2 text-sm text-gray-600">
-            <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-            <span className="font-semibold text-gray-900">
-              {averageRating.toFixed(1)} out of 5
-            </span>
-            <span>({numReviews} reviews)</span>
-          </div>
+          <h2 className="text-xl font-bold text-stone-900">
+            Verified Customer Reviews
+          </h2>
+          <p className="text-xs text-stone-500">
+            Feedback submitted exclusively by customers with delivered orders
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-xl bg-[#faf8f5] px-4 py-2.5 border border-stone-200">
+          <Star className="h-5 w-5 fill-orange-500 text-orange-500" />
+          <span className="text-lg font-bold text-stone-900">
+            {averageRating.toFixed(1)}
+          </span>
+          <span className="text-xs text-stone-500">
+            / 5 ({numReviews} reviews)
+          </span>
         </div>
       </div>
 
@@ -54,33 +62,35 @@ export async function ReviewsSection({
           }
         />
       ) : (
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-stone-500">
           Only customers with a delivered order containing this product can submit
           a verified review.
         </p>
       )}
 
       {reviews.length === 0 ? (
-        <p className="text-sm text-gray-500">No reviews yet. Be the first after delivery!</p>
+        <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center text-sm text-stone-500">
+          No reviews yet. Be the first after delivery!
+        </div>
       ) : (
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {reviews.map((review) => (
             <article
               key={review._id}
-              className="rounded-xl border border-gray-200 bg-white p-4 space-y-2"
+              className="rounded-2xl border border-stone-200 bg-white p-5 space-y-2.5"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-semibold text-sm text-gray-900">
+                  <span className="font-semibold text-sm text-stone-900">
                     {review.user.name}
                   </span>
                   {review.verifiedPurchase && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
-                      <BadgeCheck className="h-3.5 w-3.5" /> Verified Purchase
+                    <span className="inline-flex items-center gap-1 rounded-full bg-teal-50 px-2 py-0.5 text-xs font-medium text-teal-800">
+                      <BadgeCheck className="h-3.5 w-3.5" /> Verified
                     </span>
                   )}
                 </div>
-                <span className="text-xs text-gray-400">
+                <span className="text-xs text-stone-400">
                   {new Date(review.createdAt).toLocaleDateString()}
                 </span>
               </div>
@@ -91,14 +101,16 @@ export async function ReviewsSection({
                     key={idx}
                     className={`h-3.5 w-3.5 ${
                       idx < review.rating
-                        ? "fill-amber-400 text-amber-400"
-                        : "text-gray-300"
+                        ? "fill-orange-500 text-orange-500"
+                        : "text-stone-300"
                     }`}
                   />
                 ))}
               </div>
 
-              <p className="text-sm text-gray-700">{review.comment}</p>
+              <p className="text-sm text-stone-700 leading-relaxed">
+                {review.comment}
+              </p>
             </article>
           ))}
         </div>

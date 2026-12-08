@@ -30,66 +30,77 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   }
 
   const navLinks = [
-    { href: "/admin", label: "Overview" },
+    { href: "/admin", label: "Dashboard" },
     { href: "/admin/products", label: "Products" },
     { href: "/admin/orders", label: "Orders" },
-    ...(user.role === "ADMIN" ? [{ href: "/admin/users", label: "Users & Roles" }] : []),
+    ...(user.role === "ADMIN" ? [{ href: "/admin/users", label: "Users" }] : []),
     { href: "/admin/reviews", label: "Reviews" },
   ];
 
   return (
-    <div className="min-h-screen flex bg-slate-50 text-slate-900">
-      <aside className="w-64 shrink-0 bg-indigo-950 text-indigo-100 flex flex-col">
-        <div className="border-b border-indigo-900 px-5 py-5">
-          <Link href="/admin" className="text-lg font-bold tracking-tight text-white">
-            VelvetCart <span className="text-teal-400">Ops</span>
-          </Link>
-          <p className="mt-0.5 text-xs text-indigo-300">
-            {user.role === "ADMIN" ? "Administrator Workspace" : "Manager Workspace"}
-          </p>
-        </div>
-
-        <nav className="flex-1 space-y-1 px-3 py-5">
-          {navLinks.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-indigo-100 hover:bg-indigo-900 hover:text-white transition"
-            >
-              {item.label}
+    <div className="min-h-screen flex flex-col bg-slate-100 text-slate-900">
+      {/* Top Full-Width Indigo Command Header */}
+      <header className="sticky top-0 z-30 border-b border-indigo-900 bg-indigo-950 text-white">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-4">
+            <Link href="/admin" className="text-lg font-bold tracking-tight">
+              VelvetCart <span className="text-teal-400">Workspace</span>
             </Link>
-          ))}
-        </nav>
-
-        <div className="border-t border-indigo-900 p-4">
-          <Link
-            href="/"
-            className="block rounded-xl border border-indigo-700 px-3 py-2 text-center text-xs font-medium text-indigo-200 hover:bg-indigo-900"
-          >
-            &larr; Back to Storefront
-          </Link>
-        </div>
-      </aside>
-
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6">
-          <h1 className="text-base font-semibold text-indigo-950">
-            Operations Console
-          </h1>
-          <div className="flex items-center gap-3">
-            <span className="text-sm text-slate-600">{user.email}</span>
             <span
-              className={`rounded-full px-3 py-1 text-xs font-bold ${
+              className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                 user.role === "ADMIN"
-                  ? "bg-indigo-950 text-teal-300"
-                  : "bg-teal-100 text-teal-900"
+                  ? "bg-teal-400 text-indigo-950"
+                  : "bg-indigo-800 text-indigo-100"
               }`}
             >
               {user.role}
             </span>
           </div>
-        </header>
-        <main className="flex-1 p-6">{children}</main>
+
+          <div className="flex items-center gap-3">
+            <span className="hidden sm:inline text-xs text-indigo-200">
+              {user.email}
+            </span>
+            <Link
+              href="/admin/products/new"
+              className="rounded-lg bg-teal-500 px-3 py-1.5 text-xs font-bold text-indigo-950 hover:bg-teal-400 transition"
+            >
+              + New Product
+            </Link>
+            <Link
+              href="/"
+              className="rounded-lg border border-indigo-700 px-3 py-1.5 text-xs font-medium text-indigo-100 hover:bg-indigo-900 transition"
+            >
+              Storefront &rarr;
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Centered Floating SaaS Workspace */}
+      <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <aside className="lg:col-span-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm lg:sticky lg:top-24">
+              <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                Console Menu
+              </p>
+              <nav className="flex flex-row flex-wrap gap-1 lg:flex-col">
+                {navLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="rounded-xl px-3 py-2 text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-900 transition"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </aside>
+
+          <main className="lg:col-span-10 min-w-0">{children}</main>
+        </div>
       </div>
     </div>
   );

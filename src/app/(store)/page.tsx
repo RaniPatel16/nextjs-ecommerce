@@ -1,8 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ShieldCheck, Truck, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Search, Star } from "lucide-react";
 import { getFilterOptions, getHomeProducts } from "@/lib/services/product.service";
-import { ProductCard } from "@/components/store/ProductCard";
 
 export const revalidate = 60;
 
@@ -12,202 +11,308 @@ export default async function HomePage() {
     getFilterOptions(),
   ]);
 
+  const spotlight = featured[0] ?? newArrivals[0];
+  const trendingList = newArrivals.slice(0, 4);
+
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-16">
-      <section className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-stone-200 bg-white p-8 shadow-sm lg:grid-cols-12 lg:p-12">
-        <div className="lg:col-span-7 space-y-6">
-          <span className="inline-flex items-center gap-2 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800">
-            <span className="h-2 w-2 rounded-full bg-orange-500" />
-            Curated Essentials &bull; Cash on Delivery
-          </span>
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-14">
+      {/* 3-Panel Asymmetric Editorial Hero */}
+      <section className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Panel 1: Tall Spotlight Card */}
+        <div className="lg:col-span-4 rounded-3xl bg-teal-900 p-6 text-white flex flex-col justify-between">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-teal-200">
+            <span>Editor&apos;s Spotlight</span>
+            <span className="rounded-full bg-orange-600 px-2.5 py-0.5 text-[10px] text-white">
+              COD Ready
+            </span>
+          </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl leading-tight">
-            Everyday Tech, Wardrobe &amp; Living — Thoughtfully Curated.
-          </h1>
-
-          <p className="max-w-xl text-base text-stone-600 leading-relaxed">
-            Shop verified products from trusted brands with zero upfront payment
-            risk, live delivery milestones, and effortless 7-day returns.
-          </p>
-
-          <div className="flex flex-wrap gap-3">
+          {spotlight ? (
             <Link
-              href="/products"
-              className="rounded-full bg-teal-700 px-6 py-3 text-sm font-semibold text-white hover:bg-teal-800 transition"
+              href={`/products/${spotlight._id}`}
+              className="group my-6 block rounded-2xl bg-white/10 p-5 hover:bg-white/15 transition"
             >
-              Shop Collection
+              <div className="relative h-48 w-full">
+                <Image
+                  src={spotlight.images[0] || "/images/products/laptop.svg"}
+                  alt={spotlight.name}
+                  fill
+                  sizes="320px"
+                  className="object-contain group-hover:scale-105 transition-transform"
+                  priority
+                />
+              </div>
+              <div className="mt-4 flex items-end justify-between gap-2">
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-teal-200">
+                    {spotlight.brand}
+                  </p>
+                  <p className="font-bold text-white line-clamp-1">
+                    {spotlight.name}
+                  </p>
+                </div>
+                <span className="rounded-lg bg-white px-2.5 py-1 text-sm font-bold text-teal-950">
+                  ${spotlight.price.toFixed(0)}
+                </span>
+              </div>
             </Link>
-            <Link
-              href="/categories"
-              className="rounded-full border border-stone-300 bg-stone-50 px-6 py-3 text-sm font-semibold text-stone-800 hover:bg-stone-100 transition"
-            >
-              Browse Categories
-            </Link>
+          ) : (
+            <div className="my-6 h-48 rounded-2xl bg-white/10" />
+          )}
+
+          <Link
+            href="/products"
+            className="inline-flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm font-bold text-teal-950 hover:bg-teal-50 transition"
+          >
+            <span>Explore Full Catalog</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {/* Panel 2: Center Manifesto + Inline Search + Key Stats */}
+        <div className="lg:col-span-5 rounded-3xl border border-stone-200 bg-white p-7 flex flex-col justify-between">
+          <div className="space-y-4">
+            <span className="inline-block rounded-md bg-orange-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-orange-700">
+              Curated Marketplace
+            </span>
+            <h1 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl leading-tight">
+              Designed for Everyday Living, Delivered to Your Door.
+            </h1>
+            <p className="text-sm text-stone-600 leading-relaxed">
+              Browse electronics, apparel, and home essentials with verified
+              customer ratings, live stock updates, and Cash on Delivery checkout.
+            </p>
+
+            {/* Quick Inline Search */}
+            <form action="/products" method="GET" className="pt-2">
+              <div className="flex items-center rounded-xl border border-stone-300 bg-[#faf8f5] p-1.5 focus-within:border-teal-700">
+                <Search className="ml-2.5 h-4 w-4 text-stone-400" />
+                <input
+                  type="text"
+                  name="search"
+                  placeholder="Search phones, laptops, shirts..."
+                  aria-label="Search products"
+                  className="w-full bg-transparent px-3 py-1.5 text-sm text-stone-900 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800 transition"
+                >
+                  Search
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div className="mt-8 grid grid-cols-3 gap-3 border-t border-stone-100 pt-5 text-center">
+            <div>
+              <p className="text-xl font-bold text-stone-900">100%</p>
+              <p className="text-[11px] text-stone-500">Cash on Delivery</p>
+            </div>
+            <div>
+              <p className="text-xl font-bold text-stone-900">7 Days</p>
+              <p className="text-[11px] text-stone-500">Return Window</p>
+            </div>
+            <div>
+              <p className="text-xl font-bold text-stone-900">$50+</p>
+              <p className="text-[11px] text-stone-500">Free Shipping</p>
+            </div>
           </div>
         </div>
 
-        <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-          <Link
-            href="/categories/electronics"
-            className="rounded-2xl bg-teal-50/70 p-4 border border-teal-100 hover:border-teal-400 transition text-center"
-          >
-            <div className="relative mx-auto h-24 w-full">
-              <Image
-                src="/images/products/laptop.svg"
-                alt="Electronics"
-                fill
-                sizes="180px"
-                className="object-contain"
-              />
-            </div>
-            <p className="mt-2 text-xs font-bold uppercase tracking-wider text-teal-900">
-              Electronics
-            </p>
-          </Link>
+        {/* Panel 3: Right Vertical Trending Feed */}
+        <div className="lg:col-span-3 rounded-3xl border border-stone-200 bg-white p-5 flex flex-col">
+          <div className="flex items-center justify-between border-b border-stone-100 pb-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-stone-900">
+              Just Arrived
+            </h2>
+            <Link
+              href="/products?sort=newest"
+              className="text-xs font-semibold text-teal-700 hover:underline"
+            >
+              View all
+            </Link>
+          </div>
 
-          <Link
-            href="/categories/fashion"
-            className="rounded-2xl bg-orange-50/70 p-4 border border-orange-100 hover:border-orange-400 transition text-center"
-          >
-            <div className="relative mx-auto h-24 w-full">
-              <Image
-                src="/images/products/fashion.svg"
-                alt="Fashion"
-                fill
-                sizes="180px"
-                className="object-contain"
-              />
-            </div>
-            <p className="mt-2 text-xs font-bold uppercase tracking-wider text-orange-900">
-              Fashion
-            </p>
-          </Link>
-
-          <Link
-            href="/categories/home"
-            className="rounded-2xl bg-emerald-50/70 p-4 border border-emerald-100 hover:border-emerald-400 transition text-center"
-          >
-            <div className="relative mx-auto h-24 w-full">
-              <Image
-                src="/images/products/kitchen.svg"
-                alt="Home & Kitchen"
-                fill
-                sizes="180px"
-                className="object-contain"
-              />
-            </div>
-            <p className="mt-2 text-xs font-bold uppercase tracking-wider text-emerald-900">
-              Home &amp; Kitchen
-            </p>
-          </Link>
-
-          <Link
-            href="/products?sort=rating"
-            className="rounded-2xl bg-stone-100 p-4 border border-stone-200 hover:border-stone-400 transition text-center"
-          >
-            <div className="relative mx-auto h-24 w-full">
-              <Image
-                src="/images/products/audio.svg"
-                alt="Top Rated"
-                fill
-                sizes="180px"
-                className="object-contain"
-              />
-            </div>
-            <p className="mt-2 text-xs font-bold uppercase tracking-wider text-stone-800">
-              Top Rated
-            </p>
-          </Link>
+          <div className="mt-3 flex-1 divide-y divide-stone-100">
+            {trendingList.map((item) => (
+              <Link
+                key={item._id}
+                href={`/products/${item._id}`}
+                className="flex items-center gap-3 py-3 group"
+              >
+                <div className="relative h-14 w-14 shrink-0 rounded-xl bg-[#f4f1ea] p-1.5">
+                  <Image
+                    src={item.images[0] || "/images/products/mobile.svg"}
+                    alt={item.name}
+                    fill
+                    sizes="56px"
+                    className="object-contain"
+                  />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-stone-900 group-hover:text-teal-700 truncate">
+                    {item.name}
+                  </p>
+                  <p className="text-xs text-stone-500 capitalize">
+                    {item.category} &bull; ${item.price.toFixed(2)}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-4">
-          <Truck className="h-5 w-5 text-teal-700 shrink-0" />
-          <div>
-            <p className="text-sm font-semibold text-stone-900">Fast COD Shipping</p>
-            <p className="text-xs text-stone-500">Free delivery on orders $50+</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-4">
-          <RotateCcw className="h-5 w-5 text-orange-600 shrink-0" />
-          <div>
-            <p className="text-sm font-semibold text-stone-900">7-Day Returns</p>
-            <p className="text-xs text-stone-500">Request returns right from My Orders</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-4">
-          <ShieldCheck className="h-5 w-5 text-teal-700 shrink-0" />
-          <div>
-            <p className="text-sm font-semibold text-stone-900">Verified Reviews</p>
-            <p className="text-xs text-stone-500">Reviews only from delivered buyers</p>
-          </div>
-        </div>
-      </section>
-
+      {/* Horizontal Department & Subcategory Strip */}
       {categories.length > 0 && (
-        <section>
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-stone-900">Browse Collections</h2>
+        <section className="rounded-2xl border border-stone-200 bg-white p-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-stone-500">
+              Shop Departments
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {categories.map((cat) => (
+                <div key={cat.name} className="flex items-center gap-1.5">
+                  <Link
+                    href={`/categories/${cat.name}`}
+                    className="rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold capitalize text-white hover:bg-teal-800 transition"
+                  >
+                    {cat.name}
+                  </Link>
+                  {cat.subCategories.map((sub) => (
+                    <Link
+                      key={sub}
+                      href={`/categories/${cat.name}/${sub}`}
+                      className="rounded-lg border border-stone-200 bg-[#faf8f5] px-2.5 py-1.5 text-xs font-medium capitalize text-stone-700 hover:border-teal-600 hover:text-teal-800 transition"
+                    >
+                      {sub}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Landscape Split Featured Cards (2-Column Wide Layout) */}
+      {featured.length > 0 && (
+        <section className="space-y-5">
+          <div className="flex items-end justify-between border-b border-stone-200 pb-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                Top Rated Selection
+              </p>
+              <h2 className="text-2xl font-bold text-stone-900">
+                Customer Favorites
+              </h2>
+            </div>
             <Link
-              href="/categories"
+              href="/products?sort=rating"
               className="text-sm font-semibold text-teal-700 hover:underline"
             >
-              All collections &rarr;
+              Browse Top Rated &rarr;
             </Link>
           </div>
-          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {categories.map((cat) => (
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {featured.map((product) => (
               <Link
-                key={cat.name}
-                href={`/categories/${cat.name}`}
-                className="rounded-2xl border border-stone-200 bg-white p-5 hover:border-teal-600 hover:shadow-sm transition"
+                key={product._id}
+                href={`/products/${product._id}`}
+                className="group grid grid-cols-12 overflow-hidden rounded-2xl border border-stone-200 bg-white hover:border-teal-500 hover:shadow-md transition"
               >
-                <h3 className="text-lg font-bold capitalize text-stone-900">
-                  {cat.name}
-                </h3>
-                <p className="mt-1 text-xs text-stone-500 capitalize">
-                  {cat.subCategories.join(" • ")}
-                </p>
+                <div className="col-span-5 bg-[#f4f1ea] p-5 flex items-center justify-center">
+                  <div className="relative h-36 w-full">
+                    <Image
+                      src={product.images[0] || "/images/products/mobile.svg"}
+                      alt={product.name}
+                      fill
+                      sizes="220px"
+                      className="object-contain group-hover:scale-105 transition-transform"
+                    />
+                  </div>
+                </div>
+                <div className="col-span-7 p-5 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                      <span>{product.brand}</span>
+                      <span className="inline-flex items-center gap-1 text-stone-700">
+                        <Star className="h-3 w-3 fill-orange-500 text-orange-500" />
+                        {product.rating.toFixed(1)}
+                      </span>
+                    </div>
+                    <h3 className="mt-1.5 text-lg font-bold text-stone-900 group-hover:text-teal-700 line-clamp-1">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1 text-xs text-stone-600 line-clamp-2">
+                      {product.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between">
+                    <span className="text-xl font-bold text-stone-900">
+                      ${product.price.toFixed(2)}
+                    </span>
+                    <span className="text-xs font-semibold text-teal-700 group-hover:translate-x-0.5 transition-transform">
+                      Inspect Item &rarr;
+                    </span>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>
         </section>
       )}
 
-      {featured.length > 0 && (
-        <section>
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-stone-900">Featured Picks</h2>
-            <Link
-              href="/products?sort=rating"
-              className="text-sm font-semibold text-teal-700 hover:underline"
-            >
-              See top rated &rarr;
-            </Link>
-          </div>
-          <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((product) => (
-              <ProductCard key={product._id} product={product} />
-            ))}
-          </div>
-        </section>
-      )}
-
+      {/* Numbered Bento Grid for New Arrivals */}
       {newArrivals.length > 0 && (
-        <section>
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold text-stone-900">Just Landed</h2>
+        <section className="space-y-5">
+          <div className="flex items-end justify-between border-b border-stone-200 pb-3">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
+                Fresh Stock
+              </p>
+              <h2 className="text-2xl font-bold text-stone-900">New Arrivals</h2>
+            </div>
             <Link
               href="/products?sort=newest"
               className="text-sm font-semibold text-teal-700 hover:underline"
             >
-              Shop latest &rarr;
+              All New Arrivals &rarr;
             </Link>
           </div>
-          <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {newArrivals.map((product) => (
-              <ProductCard key={product._id} product={product} />
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {newArrivals.map((product, index) => (
+              <Link
+                key={product._id}
+                href={`/products/${product._id}`}
+                className="group relative rounded-2xl border border-stone-200 bg-white p-4 hover:border-teal-500 transition"
+              >
+                <span className="inline-block rounded-md bg-stone-100 px-2 py-0.5 font-mono text-xs font-bold text-stone-600">
+                  0{index + 1}
+                </span>
+                <div className="relative my-3 h-40 w-full rounded-xl bg-[#faf8f5] p-3">
+                  <Image
+                    src={product.images[0] || "/images/products/mobile.svg"}
+                    alt={product.name}
+                    fill
+                    sizes="240px"
+                    className="object-contain group-hover:scale-105 transition-transform"
+                  />
+                </div>
+                <p className="text-xs uppercase tracking-wider text-stone-500">
+                  {product.category}
+                </p>
+                <h3 className="mt-0.5 font-bold text-stone-900 group-hover:text-teal-700 line-clamp-1">
+                  {product.name}
+                </h3>
+                <p className="mt-2 text-base font-bold text-teal-800">
+                  ${product.price.toFixed(2)}
+                </p>
+              </Link>
             ))}
           </div>
         </section>
