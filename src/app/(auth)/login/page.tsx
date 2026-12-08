@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ callbackUrl?: string }>;
+  searchParams: Promise<{ callbackUrl?: string; error?: string }>;
 }) {
   let isLoggedIn = false;
   try {
@@ -28,5 +28,11 @@ export default async function LoginPage({
   const googleEnabled =
     Boolean(process.env.AUTH_GOOGLE_ID) && Boolean(process.env.AUTH_GOOGLE_SECRET);
 
-  return <LoginForm callbackUrl={callbackUrl} googleEnabled={googleEnabled} />;
+  return (
+    <LoginForm
+      callbackUrl={callbackUrl}
+      googleEnabled={googleEnabled}
+      initialError={params.error}
+    />
+  );
 }

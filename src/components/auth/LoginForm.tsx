@@ -9,15 +9,24 @@ import { loginSchema } from "@/lib/validations/auth.schema";
 export function LoginForm({
   callbackUrl = "/",
   googleEnabled = false,
+  initialError,
 }: {
   callbackUrl?: string;
   googleEnabled?: boolean;
+  initialError?: string;
 }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
-  const [errorMsg, setErrorMsg] = useState("");
+  const [errorMsg, setErrorMsg] = useState(() => {
+    if (!initialError) return "";
+    if (initialError === "CredentialsSignin") return "Invalid email or password.";
+    if (initialError === "Configuration") {
+      return "Authentication server configuration error. Please check AUTH_SECRET in environment variables.";
+    }
+    return "Authentication failed. Please try again.";
+  });
   const [pending, setPending] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
