@@ -22,10 +22,12 @@ export function RegisterForm() {
   }, [state?.success, router]);
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-gray-900">Create Account</h1>
-      <p className="mt-1 text-sm text-gray-500">
-        Register to save your cart, place orders, and write product reviews.
+    <div className="w-full max-w-md rounded-sm border border-[#EAEAEC] bg-white p-8 shadow-sm">
+      <h1 className="text-xl font-extrabold uppercase tracking-wider text-[#282C3F]">
+        Join VELMORA
+      </h1>
+      <p className="mt-1 text-xs text-[#696B79]">
+        Create an account to save your bag, track orders, and review purchases.
       </p>
 
       {state?.message && (
@@ -127,15 +129,15 @@ export function RegisterForm() {
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 disabled:opacity-60 transition"
+          className="w-full rounded-sm bg-[#FF3F6C] px-4 py-3 text-xs font-extrabold uppercase tracking-widest text-white hover:bg-[#e6335e] disabled:opacity-60 transition"
         >
           {pending ? "Creating Account..." : "Register"}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-gray-600">
+      <p className="mt-6 text-center text-xs text-[#696B79]">
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-amber-600 hover:underline">
+        <Link href="/login" className="font-bold text-[#FF3F6C] hover:underline">
           Sign In
         </Link>
       </p>

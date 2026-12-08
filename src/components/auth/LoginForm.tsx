@@ -66,10 +66,12 @@ export function LoginForm({
   }
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-      <h1 className="text-2xl font-bold text-gray-900">Sign In</h1>
-      <p className="mt-1 text-sm text-gray-500">
-        Welcome back to NovaMart. Enter your account details.
+    <div className="w-full max-w-md rounded-sm border border-[#EAEAEC] bg-white p-8 shadow-sm">
+      <h1 className="text-xl font-extrabold uppercase tracking-wider text-[#282C3F]">
+        Login to VELMORA
+      </h1>
+      <p className="mt-1 text-xs text-[#696B79]">
+        Discover Your Everyday Style. Enter your credentials below.
       </p>
 
       {errorMsg && (
@@ -127,7 +129,7 @@ export function LoginForm({
         <button
           type="submit"
           disabled={pending}
-          className="w-full rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-800 disabled:opacity-60 transition"
+          className="w-full rounded-sm bg-[#FF3F6C] px-4 py-3 text-xs font-extrabold uppercase tracking-widest text-white hover:bg-[#e6335e] disabled:opacity-60 transition"
         >
           {pending ? "Signing in..." : "Sign In"}
         </button>
@@ -150,10 +152,10 @@ export function LoginForm({
         </>
       )}
 
-      <p className="mt-6 text-center text-sm text-gray-600">
-        Don&apos;t have an account?{" "}
-        <Link href="/register" className="font-semibold text-amber-600 hover:underline">
-          Register
+      <p className="mt-6 text-center text-xs text-[#696B79]">
+        New to VELMORA?{" "}
+        <Link href="/register" className="font-bold text-[#FF3F6C] hover:underline">
+          Create Account
         </Link>
       </p>
     </div>

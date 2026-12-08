@@ -23,17 +23,17 @@ export default async function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-emerald-950">
+        <h2 className="text-xl font-extrabold uppercase tracking-wider text-[#282C3F]">
           Users &amp; Roles
         </h2>
-        <p className="text-sm text-stone-500">
+        <p className="text-xs text-[#696B79]">
           Registered users, roles (USER / ADMIN), order counts, and account status.
         </p>
       </div>
 
-      <div className="rounded-2xl border border-stone-200 bg-white overflow-x-auto shadow-sm">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-stone-200 bg-emerald-50/70 text-xs text-stone-600">
+      <div className="rounded-sm border border-[#EAEAEC] bg-white overflow-x-auto">
+        <table className="w-full text-left text-xs">
+          <thead className="border-b border-[#EAEAEC] bg-[#F5F5F6] text-[#696B79] uppercase">
             <tr>
               <th className="px-4 py-3">Name</th>
               <th className="px-4 py-3">Email</th>

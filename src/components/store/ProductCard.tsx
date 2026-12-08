@@ -8,64 +8,57 @@ export function ProductCard({ product }: { product: ProductDTO }) {
   const imageSrc = product.images[0] || "/images/products/apex-phone-15-pro.jpg";
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white hover:border-rose-800 hover:shadow-md transition">
-      <div className="relative bg-white p-5 border-b border-stone-100">
-        <div className="flex items-center justify-between mb-2">
-          <span className="rounded-md bg-rose-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose-900">
-            {product.brand}
-          </span>
+    <article className="group flex flex-col border border-[#EAEAEC] bg-white rounded-sm hover:shadow-[0_6px_20px_rgba(40,44,63,0.08)] transition-shadow">
+      <div className="relative bg-[#F5F5F6] aspect-[4/5] w-full overflow-hidden">
+        <div className="absolute right-2.5 top-2.5 z-10">
           <WishlistButton productId={product._id} />
         </div>
 
-        <Link href={`/products/${product._id}`} className="block">
-          <div className="relative aspect-[4/3] w-full">
+        <Link href={`/products/${product._id}`} className="block h-full w-full p-4">
+          <div className="relative h-full w-full">
             <Image
               src={imageSrc}
               alt={product.name}
               fill
-              sizes="(max-width: 768px) 100vw, 33vw"
-              className="object-contain group-hover:scale-105 transition-transform"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="object-contain group-hover:scale-105 transition-transform duration-300"
             />
           </div>
         </Link>
+
+        <div className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-sm bg-white/95 px-2 py-0.5 text-[11px] font-bold text-[#282C3F] shadow-sm">
+          <span>{product.rating.toFixed(1)}</span>
+          <Star className="h-3 w-3 fill-[#FF3F6C] text-[#FF3F6C]" />
+          <span className="text-[#EAEAEC]">|</span>
+          <span className="font-medium text-[#696B79]">{product.numReviews}</span>
+        </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4 bg-[#fbf9f6]/40">
-        <div className="flex items-center justify-between text-xs text-stone-500">
-          <span className="capitalize">{product.subCategory}</span>
-          <span className="inline-flex items-center gap-1 font-medium text-stone-700">
-            <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
-            {product.rating.toFixed(1)} ({product.numReviews})
-          </span>
-        </div>
+      <div className="flex flex-1 flex-col p-3.5">
+        <p className="text-xs font-bold uppercase tracking-wide text-[#282C3F] truncate">
+          {product.brand}
+        </p>
 
         <Link
           href={`/products/${product._id}`}
-          className="mt-1.5 font-bold text-stone-900 hover:text-rose-900 line-clamp-1"
+          className="mt-0.5 text-xs text-[#696B79] hover:text-[#282C3F] line-clamp-1"
         >
           {product.name}
         </Link>
 
-        <p className="mt-1 text-xs text-stone-500 line-clamp-2">
-          {product.description}
-        </p>
-
-        <div className="mt-auto flex items-center justify-between border-t border-stone-100 pt-3">
-          <div>
-            <span className="text-lg font-bold text-stone-900">
-              ${product.price.toFixed(2)}
+        <div className="mt-auto flex items-center justify-between pt-2.5">
+          <span className="text-sm font-bold text-[#282C3F]">
+            ${product.price.toFixed(2)}
+          </span>
+          {product.stock > 0 ? (
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#B78B55]">
+              In Stock
             </span>
-            <span className="ml-2 text-[11px] font-medium text-stone-500">
-              {product.stock > 0 ? `${product.stock} left` : "Sold out"}
+          ) : (
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF3F6C]">
+              Sold Out
             </span>
-          </div>
-
-          <Link
-            href={`/products/${product._id}`}
-            className="rounded-lg bg-stone-900 px-3 py-1.5 text-xs font-semibold text-white group-hover:bg-rose-900 transition"
-          >
-            View
-          </Link>
+          )}
         </div>
       </div>
     </article>

@@ -261,9 +261,9 @@ export function CheckoutForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-full bg-rose-900 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-950 disabled:opacity-60 transition"
+          className="w-full rounded-sm bg-[#FF3F6C] px-5 py-3.5 text-xs font-extrabold uppercase tracking-widest text-white hover:bg-[#e6335e] disabled:opacity-60 transition"
         >
-          {isSubmitting ? "Placing Order..." : `Place Order ($${total.toFixed(2)})`}
+          {isSubmitting ? "Placing Order..." : `PLACE ORDER ($${total.toFixed(2)})`}
         </button>
       </form>
 

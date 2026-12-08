@@ -11,16 +11,18 @@ export default async function AdminLayout({ children }: { children: ReactNode })
 
   if (user.role !== "ADMIN") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-stone-100 px-4">
-        <div className="max-w-md rounded-2xl border border-stone-200 bg-white p-8 text-center shadow-sm">
-          <h1 className="text-2xl font-bold text-stone-900">Access Denied</h1>
-          <p className="mt-2 text-sm text-stone-600">
-            You do not have permission to view the Admin Panel. Administrator
-            privileges are required.
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F5F6] px-4">
+        <div className="max-w-md rounded-sm border border-[#EAEAEC] bg-white p-8 text-center shadow-sm">
+          <h1 className="text-2xl font-extrabold uppercase tracking-tight text-[#282C3F]">
+            Access Denied
+          </h1>
+          <p className="mt-2 text-xs text-[#696B79]">
+            You do not have permission to view the VELMORA Admin Panel.
+            Administrator privileges are required.
           </p>
           <Link
             href="/"
-            className="mt-6 inline-block rounded-full bg-rose-900 px-6 py-2.5 text-sm font-semibold text-white hover:bg-rose-950"
+            className="mt-6 inline-block rounded-sm bg-[#FF3F6C] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e6335e]"
           >
             Return to Storefront
           </Link>
@@ -38,31 +40,31 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-stone-100 text-stone-900">
-      <header className="sticky top-0 z-30 border-b border-emerald-900 bg-emerald-950 text-white">
+    <div className="min-h-screen flex flex-col bg-[#F5F5F6] text-[#282C3F]">
+      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#20242F] text-white">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-4">
-            <Link href="/admin" className="text-lg font-bold tracking-tight">
-              VelvetCart <span className="text-amber-400">Admin</span>
+            <Link href="/admin" className="text-base font-extrabold tracking-[0.2em]">
+              VELMORA <span className="text-[#B78B55]">ADMIN</span>
             </Link>
-            <span className="rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-bold text-emerald-950">
+            <span className="rounded-sm bg-[#FF3F6C] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
               ADMIN
             </span>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline text-xs text-emerald-200">
+            <span className="hidden sm:inline text-xs text-gray-300">
               {user.email}
             </span>
             <Link
               href="/admin/products/new"
-              className="rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-bold text-emerald-950 hover:bg-amber-300 transition"
+              className="rounded-sm bg-[#FF3F6C] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#e6335e] transition"
             >
-              + New Product
+              + Add Product
             </Link>
             <Link
               href="/"
-              className="rounded-lg border border-emerald-700 px-3 py-1.5 text-xs font-medium text-emerald-100 hover:bg-emerald-900 transition"
+              className="rounded-sm border border-white/25 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-white hover:bg-white/10 transition"
             >
               Storefront &rarr;
             </Link>
@@ -73,16 +75,16 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <aside className="lg:col-span-2">
-            <div className="rounded-2xl border border-stone-200 bg-white p-3 shadow-sm lg:sticky lg:top-24">
-              <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-wider text-stone-400">
-                Admin Menu
+            <div className="rounded-sm border border-[#EAEAEC] bg-white p-3 lg:sticky lg:top-24">
+              <p className="px-3 pb-2 text-[10px] font-extrabold uppercase tracking-wider text-[#696B79]">
+                Console
               </p>
               <nav className="flex flex-row flex-wrap gap-1 lg:flex-col">
                 {navLinks.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="rounded-xl px-3 py-2 text-sm font-medium text-stone-700 hover:bg-emerald-50 hover:text-emerald-900 transition"
+                    className="rounded-sm px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#282C3F] hover:bg-[#F5F5F6] hover:text-[#FF3F6C] transition"
                   >
                     {item.label}
                   </Link>

@@ -12,38 +12,38 @@ export default async function AccountLayout({ children }: { children: ReactNode 
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbf9f6]">
+    <div className="min-h-screen flex flex-col bg-[#F5F5F6]">
       <Navbar />
       <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           <aside className="md:col-span-1">
-            <div className="rounded-2xl border border-stone-200 bg-white p-4">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-stone-500">
-                My Account
+            <div className="rounded-sm border border-[#EAEAEC] bg-white p-4">
+              <h2 className="text-[11px] font-extrabold uppercase tracking-wider text-[#696B79]">
+                Account Menu
               </h2>
               <nav className="mt-3 flex flex-col gap-1">
                 <Link
                   href="/orders"
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-rose-50 hover:text-rose-900"
+                  className="rounded-sm px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#282C3F] hover:bg-[#F5F5F6] hover:text-[#FF3F6C]"
                 >
                   My Orders
                 </Link>
                 <Link
                   href="/account"
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-rose-50 hover:text-rose-900"
+                  className="rounded-sm px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#282C3F] hover:bg-[#F5F5F6] hover:text-[#FF3F6C]"
                 >
                   Profile
                 </Link>
                 <Link
                   href="/wishlist"
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-stone-700 hover:bg-rose-50 hover:text-rose-900"
+                  className="rounded-sm px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#282C3F] hover:bg-[#F5F5F6] hover:text-[#FF3F6C]"
                 >
                   Wishlist
                 </Link>
                 {user.role === "ADMIN" && (
                   <Link
                     href="/admin"
-                    className="rounded-lg px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
+                    className="rounded-sm px-3 py-2 text-xs font-bold uppercase tracking-wide text-[#B78B55] hover:bg-[#F5F5F6]"
                   >
                     Admin Panel
                   </Link>

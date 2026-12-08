@@ -54,23 +54,23 @@ export function ProductFiltersSidebar({
   }
 
   return (
-    <div className="space-y-6 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-stone-900">
-          Refine Catalog
+    <div className="space-y-6 rounded-sm border border-[#EAEAEC] bg-white p-5">
+      <div className="flex items-center justify-between border-b border-[#EAEAEC] pb-3">
+        <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#282C3F]">
+          Filters
         </h2>
         <button
           type="button"
           onClick={handleClear}
-          className="text-xs font-semibold text-amber-700 hover:underline"
+          className="text-[11px] font-bold uppercase text-[#FF3F6C] hover:underline"
         >
-          Reset All
+          Clear All
         </button>
       </div>
 
       <form onSubmit={handleSearchSubmit} className="space-y-3">
         <div>
-          <label htmlFor="filter-search" className="block text-xs font-medium text-stone-700">
+          <label htmlFor="filter-search" className="block text-[11px] font-bold uppercase text-[#282C3F]">
             Search
           </label>
           <input
@@ -79,13 +79,13 @@ export function ProductFiltersSidebar({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Keyword or brand..."
-            className="mt-1 w-full rounded-xl border border-stone-300 px-3 py-1.5 text-sm focus:border-teal-700 focus:outline-none"
+            className="mt-1 w-full rounded-sm border border-[#EAEAEC] bg-[#F5F5F6] px-3 py-1.5 text-xs text-[#282C3F] focus:border-[#282C3F] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label htmlFor="filter-min" className="block text-xs font-medium text-stone-700">
+            <label htmlFor="filter-min" className="block text-[11px] font-bold uppercase text-[#282C3F]">
               Min ($)
             </label>
             <input
@@ -94,11 +94,11 @@ export function ProductFiltersSidebar({
               min="0"
               value={minPrice}
               onChange={(e) => setMinPrice(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-stone-300 px-2.5 py-1.5 text-sm"
+              className="mt-1 w-full rounded-sm border border-[#EAEAEC] bg-[#F5F5F6] px-2.5 py-1.5 text-xs"
             />
           </div>
           <div>
-            <label htmlFor="filter-max" className="block text-xs font-medium text-stone-700">
+            <label htmlFor="filter-max" className="block text-[11px] font-bold uppercase text-[#282C3F]">
               Max ($)
             </label>
             <input
@@ -107,38 +107,38 @@ export function ProductFiltersSidebar({
               min="0"
               value={maxPrice}
               onChange={(e) => setMaxPrice(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-stone-300 px-2.5 py-1.5 text-sm"
+              className="mt-1 w-full rounded-sm border border-[#EAEAEC] bg-[#F5F5F6] px-2.5 py-1.5 text-xs"
             />
           </div>
         </div>
 
         <button
           type="submit"
-          className="w-full rounded-full bg-rose-900 px-3 py-2 text-xs font-semibold text-white hover:bg-rose-950 transition"
+          className="w-full rounded-sm bg-[#282C3F] px-3 py-2 text-xs font-bold uppercase tracking-wider text-white hover:bg-[#FF3F6C] transition"
         >
-          Apply Search &amp; Price
+          Apply Filters
         </button>
       </form>
 
-      <div>
-        <label htmlFor="filter-sort" className="block text-xs font-semibold text-stone-700">
+      <div className="border-t border-[#EAEAEC] pt-4">
+        <label htmlFor="filter-sort" className="block text-[11px] font-bold uppercase text-[#282C3F]">
           Sort By
         </label>
         <select
           id="filter-sort"
           value={currentSort}
           onChange={(e) => applyParam({ sort: e.target.value })}
-          className="mt-1 w-full rounded-xl border border-stone-300 px-2.5 py-1.5 text-sm"
+          className="mt-1.5 w-full rounded-sm border border-[#EAEAEC] bg-white px-2.5 py-2 text-xs text-[#282C3F]"
         >
-          <option value="newest">Newest</option>
+          <option value="newest">What&apos;s New</option>
           <option value="price_asc">Price: Low to High</option>
           <option value="price_desc">Price: High to Low</option>
-          <option value="rating">Highest Rated</option>
+          <option value="rating">Customer Rating</option>
         </select>
       </div>
 
-      <div>
-        <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-700">
+      <div className="border-t border-[#EAEAEC] pt-4">
+        <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#282C3F]">
           Categories
         </h3>
         <div className="mt-2 space-y-2">
@@ -152,10 +152,10 @@ export function ProductFiltersSidebar({
                     subCategory: null,
                   })
                 }
-                className={`block w-full text-left text-sm capitalize px-2.5 py-1 rounded-lg ${
+                className={`block w-full text-left text-xs capitalize px-2 py-1 rounded-sm ${
                   currentCategory === cat.name && !currentSubCategory
-                    ? "bg-rose-50 font-semibold text-rose-900"
-                    : "text-stone-700 hover:bg-stone-50"
+                    ? "bg-[#F5F5F6] font-bold text-[#FF3F6C]"
+                    : "text-[#282C3F] hover:bg-[#F5F5F6]"
                 }`}
               >
                 {cat.name}
@@ -171,10 +171,10 @@ export function ProductFiltersSidebar({
                         subCategory: currentSubCategory === sub ? null : sub,
                       })
                     }
-                    className={`block w-full text-left text-xs capitalize px-2.5 py-1 rounded-lg ${
+                    className={`block w-full text-left text-xs capitalize px-2 py-1 rounded-sm ${
                       currentCategory === cat.name && currentSubCategory === sub
-                        ? "bg-rose-50 font-semibold text-rose-900"
-                        : "text-stone-500 hover:bg-stone-50"
+                        ? "bg-[#F5F5F6] font-bold text-[#FF3F6C]"
+                        : "text-[#696B79] hover:bg-[#F5F5F6]"
                     }`}
                   >
                     {sub}
@@ -187,8 +187,8 @@ export function ProductFiltersSidebar({
       </div>
 
       {brands.length > 0 && (
-        <div>
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-700">
+        <div className="border-t border-[#EAEAEC] pt-4">
+          <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#282C3F]">
             Brands
           </h3>
           <div className="mt-2 space-y-1">
@@ -199,10 +199,10 @@ export function ProductFiltersSidebar({
                 onClick={() =>
                   applyParam({ brand: currentBrand === brand ? null : brand })
                 }
-                className={`block w-full text-left text-sm px-2.5 py-1 rounded-lg ${
+                className={`block w-full text-left text-xs px-2 py-1 rounded-sm ${
                   currentBrand === brand
-                    ? "bg-rose-50 font-semibold text-rose-900"
-                    : "text-stone-600 hover:bg-stone-50"
+                    ? "bg-[#F5F5F6] font-bold text-[#FF3F6C]"
+                    : "text-[#696B79] hover:bg-[#F5F5F6]"
                 }`}
               >
                 {brand}

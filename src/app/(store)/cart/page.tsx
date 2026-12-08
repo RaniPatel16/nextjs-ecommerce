@@ -66,15 +66,15 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      <div className="grid grid-cols-3 gap-2 rounded-2xl border border-stone-200 bg-white p-3 text-center text-xs font-semibold">
-        <div className="rounded-xl bg-rose-900 py-2 text-white">
-          1. Shopping Bag
+      <div className="grid grid-cols-3 gap-2 rounded-sm border border-[#EAEAEC] bg-[#F5F5F6] p-2.5 text-center text-xs font-bold uppercase tracking-wider">
+        <div className="rounded-sm bg-[#282C3F] py-2 text-white">
+          1. Bag
         </div>
-        <div className="rounded-xl bg-stone-100 py-2 text-stone-500">
-          2. Delivery &amp; COD
+        <div className="rounded-sm bg-white py-2 text-[#696B79]">
+          2. Address &amp; COD
         </div>
-        <div className="rounded-xl bg-stone-100 py-2 text-stone-500">
-          3. Order Confirmed
+        <div className="rounded-sm bg-white py-2 text-[#696B79]">
+          3. Confirmed
         </div>
       </div>
 
@@ -187,7 +187,7 @@ export default function CartPage() {
               </div>
               <div className="h-2 w-full rounded-full bg-stone-200 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-rose-900 transition-all"
+                  className="h-full rounded-full bg-[#FF3F6C] transition-all"
                   style={{ width: `${freeShippingProgress}%` }}
                 />
               </div>
@@ -215,9 +215,9 @@ export default function CartPage() {
             <button
               type="button"
               onClick={handleCheckout}
-              className="w-full rounded-full bg-rose-900 px-5 py-3 text-sm font-semibold text-white hover:bg-rose-950 transition"
+              className="w-full rounded-sm bg-[#FF3F6C] px-5 py-3.5 text-xs font-extrabold uppercase tracking-widest text-white hover:bg-[#e6335e] transition"
             >
-              Proceed to Checkout
+              PLACE ORDER / CHECKOUT
             </button>
             <p className="text-center text-xs text-stone-500">
               Free shipping on orders $50 and above. Cash on Delivery only.

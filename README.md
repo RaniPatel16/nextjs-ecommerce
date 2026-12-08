@@ -1,4 +1,4 @@
-# VelvetCart — Full-Stack Next.js E-Commerce Web App
+# VELMORA — Discover Your Everyday Style (Full-Stack Next.js E-Commerce)
 
 A full-stack e-commerce storefront and admin management panel built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **MongoDB + Mongoose**, **Auth.js (NextAuth)**, **Zustand**, **React Hook Form**, and **Zod**.
 

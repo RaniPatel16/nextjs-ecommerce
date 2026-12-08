@@ -2,53 +2,121 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-stone-200 bg-white text-stone-600">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 rounded-3xl bg-rose-950 p-8 text-white md:flex-row md:items-center">
-          <div className="max-w-md">
-            <h2 className="text-xl font-bold tracking-tight">
-              VelvetCart Curated Shopping
-            </h2>
-            <p className="mt-1.5 text-sm text-rose-100">
-              Every order ships with Cash on Delivery protection and 7-day
-              hassle-free returns.
+    <footer className="mt-16 border-t border-[#EAEAEC] bg-[#F5F5F6] text-[#696B79]">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#282C3F]">
+              Online Shopping
+            </h3>
+            <ul className="mt-4 space-y-2 text-xs">
+              <li>
+                <Link href="/categories/fashion/mens" className="hover:text-[#282C3F]">
+                  Men
+                </Link>
+              </li>
+              <li>
+                <Link href="/categories/fashion/womens" className="hover:text-[#282C3F]">
+                  Women
+                </Link>
+              </li>
+              <li>
+                <Link href="/categories/home" className="hover:text-[#282C3F]">
+                  Home &amp; Living
+                </Link>
+              </li>
+              <li>
+                <Link href="/categories/electronics" className="hover:text-[#282C3F]">
+                  Electronics
+                </Link>
+              </li>
+              <li>
+                <Link href="/products" className="hover:text-[#282C3F]">
+                  All Products
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#282C3F]">
+              Customer Policies
+            </h3>
+            <ul className="mt-4 space-y-2 text-xs">
+              <li>
+                <Link href="/contact" className="hover:text-[#282C3F]">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-[#282C3F]">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+              <li>
+                <Link href="/orders" className="hover:text-[#282C3F]">
+                  Track Orders
+                </Link>
+              </li>
+              <li>
+                <Link href="/wishlist" className="hover:text-[#282C3F]">
+                  Saved Wishlist
+                </Link>
+              </li>
+              <li>
+                <Link href="/cart" className="hover:text-[#282C3F]">
+                  Shopping Bag
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#282C3F]">
+              About VELMORA
+            </h3>
+            <ul className="mt-4 space-y-2 text-xs">
+              <li>
+                <Link href="/about" className="hover:text-[#282C3F]">
+                  Our Story
+                </Link>
+              </li>
+              <li>
+                <Link href="/categories" className="hover:text-[#282C3F]">
+                  Collections Directory
+                </Link>
+              </li>
+            </ul>
+            <p className="mt-4 text-xs leading-relaxed">
+              VELMORA — Discover Your Everyday Style. Curated fashion, home
+              living, and electronics with Cash on Delivery.
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/products"
-              className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-rose-950 hover:bg-rose-50 transition"
-            >
-              Shop Catalog
-            </Link>
-            <Link
-              href="/orders"
-              className="rounded-xl border border-rose-400 px-5 py-2.5 text-sm font-semibold text-white hover:bg-rose-900 transition"
-            >
-              Track Orders
-            </Link>
+
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#282C3F]">
+              The VELMORA Promise
+            </h3>
+            <div className="mt-4 space-y-3 text-xs">
+              <p>
+                <strong className="text-[#282C3F]">100% ORIGINAL</strong>{" "}
+                curated products across fashion, electronics &amp; home.
+              </p>
+              <p>
+                <strong className="text-[#282C3F]">Return within 7 days</strong>{" "}
+                of receiving your delivered order.
+              </p>
+              <p>
+                <strong className="text-[#282C3F]">Cash on Delivery</strong>{" "}
+                with free shipping over $50.
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-stone-200 pt-6 text-xs text-stone-500 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} VelvetCart. Built with Next.js App Router.</p>
-          <div className="flex flex-wrap gap-5 font-medium text-stone-700">
-            <Link href="/products" className="hover:text-rose-900">
-              Catalog
-            </Link>
-            <Link href="/categories" className="hover:text-rose-900">
-              Collections
-            </Link>
-            <Link href="/about" className="hover:text-rose-900">
-              About
-            </Link>
-            <Link href="/contact" className="hover:text-rose-900">
-              Support
-            </Link>
-            <Link href="/terms" className="hover:text-rose-900">
-              Terms
-            </Link>
-          </div>
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-[#EAEAEC] pt-6 text-xs sm:flex-row">
+          <p>&copy; {new Date().getFullYear()} VELMORA. All rights reserved.</p>
+          <p className="font-medium text-[#282C3F]">Discover Your Everyday Style.</p>
         </div>
       </div>
     </footer>
