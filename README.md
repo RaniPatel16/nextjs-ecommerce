@@ -124,5 +124,6 @@ Revenue is tracked explicitly in the `RevenueEntry` collection rather than infer
 - *Storefront Home & Product Catalog* — add screenshots after running `npm run dev`
 - *Admin Dashboard & Order Management* — add screenshots after running `npm run dev`
 
-## Deployment
-Deploy on **Vercel** with **MongoDB Atlas** by setting the variables from `.env.example` in Vercel Project Settings.
+## Live Deployment
+- **Live URL**: https://nextjs-ecommerce-eta-two.vercel.app
+- **Platform**: Vercel + MongoDB Atlas (configured using the variables in `.env.example`)
